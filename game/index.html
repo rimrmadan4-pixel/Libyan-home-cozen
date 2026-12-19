@@ -310,6 +310,95 @@ h2{margin:0; font:700 1.55rem/1.6 var(--f-display); color:var(--ink); text-wrap:
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
 @media (max-width:380px){ h1{font-size:2rem} .pills{grid-template-columns:1fr} .dot{width:20px; height:20px; font-size:11px} .dots{gap:4px} .pts{min-width:60px; padding-inline:8px} .opt{font-size:.94rem} }
+/* ===== مطبخ المحترفات ===== */
+.kcards{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%}
+.kdish{position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:16px 10px 14px; border-radius:22px; border:0; cursor:pointer; font:inherit; color:#5a2f12;
+  background:linear-gradient(160deg,#fff6e3 0%,#ffe3ae 55%,#f7c873 100%);
+  box-shadow:0 14px 26px -14px rgba(255,170,60,.7), inset 0 -4px 0 rgba(170,90,20,.25), inset 0 2px 0 rgba(255,255,255,.8); transition:transform .15s}
+.kdish:active{transform:translateY(2px) scale(.98)}
+.kdish .kd-ic{width:64px; height:64px; border-radius:50%; display:grid; place-items:center; font-size:2.1rem;
+  background:radial-gradient(circle at 35% 30%,#fff,#ffd894 60%,#f0a93e); box-shadow:0 8px 14px -6px rgba(150,70,10,.55), inset 0 -3px 6px rgba(160,80,10,.25)}
+.kdish .kd-n{font-weight:800; font-size:1rem}
+.kdish .kd-s{font-size:.78rem; color:#8a5a33; line-height:1.4}
+.kdish .stars{color:#e8902a}
+.kdish .stars .off{color:rgba(200,120,40,.25)}
+.kdish.locked{filter:saturate(.25) brightness(.72); cursor:not-allowed}
+.kdish.locked .kd-ic{font-size:1.6rem}
+.kdish.nudge{animation:shake .4s}
+.ktag{position:absolute; top:8px; inset-inline-start:8px; font-size:.68rem; font-weight:800; padding:2px 8px; border-radius:99px; background:#e8553a; color:#fff}
+
+#kitchen{--kc:#5a2f12; gap:10px; color:var(--kc); position:relative}
+#kitchen .ktop{display:flex; align-items:center; gap:8px; width:100%}
+#kitchen .quit{background:#fff6e3; border-color:#f0c27a; color:#5a2f12; box-shadow:0 4px 10px -4px rgba(150,80,20,.5)}
+.kt-mid{flex:1; display:flex; flex-direction:column; align-items:center; line-height:1.3}
+.kt-mid b{font-size:1.05rem; color:var(--ink)} .kt-mid span{font-size:.8rem; color:var(--gold2)}
+.kpts{min-width:64px}
+.ktime{flex:none; min-width:52px; text-align:center; font-weight:800; font-size:.9rem; color:var(--gold2); direction:ltr; background:var(--bg2); border-radius:99px; padding:4px 8px; box-shadow:inset 0 0 0 1px var(--line)}
+.ksteps{display:flex; gap:5px; justify-content:center; width:100%}
+.ksteps i{width:22px; height:6px; border-radius:99px; background:rgba(255,255,255,.14); transition:background .3s}
+.ksteps i.ok{background:linear-gradient(90deg,#4cc38a,#9be0a2)} .ksteps i.mid{background:#f2b33d} .ksteps i.cur{background:var(--gold2); box-shadow:0 0 8px var(--gold2)}
+.kwrap{position:relative; width:100%; max-width:440px; border-radius:26px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+  box-shadow:0 22px 40px -18px rgba(0,0,0,.75), 0 0 0 3px #f7c873, 0 0 0 6px rgba(247,200,115,.25)}
+.ksvg{display:block; width:100%; height:auto; touch-action:none}
+.ksvgt{font:700 12px Cairo,sans-serif; fill:#7a4b1c}
+.prop{display:none} .prop.on{display:inline}
+.tgl{transition:opacity .2s} .hot .tgl{opacity:.95; animation:tglp .8s infinite alternate}
+@keyframes tglp{from{stroke-opacity:.5} to{stroke-opacity:1}}
+.keyes{transform-box:fill-box; transform-origin:center; animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)} 96%{transform:scaleY(.1)}}
+#kMouth > *{display:none} #kMouth.smile .m-smile, #kMouth.happy .m-happy, #kMouth.oh .m-oh{display:inline}
+#kCook{transition:transform .25s}
+#kCook.jump{animation:cookj .5s}
+@keyframes cookj{30%{transform:translate(96px,-8px)} 60%{transform:translate(96px,0)}}
+.flame{transform-box:fill-box; transform-origin:center bottom; animation:flk .25s infinite alternate}
+@keyframes flk{from{transform:scaleY(.85); opacity:.85} to{transform:scaleY(1.1); opacity:1}}
+.steam path{fill:none; stroke:#fff; stroke-width:5; stroke-linecap:round; opacity:.9; animation:stm 1.6s infinite linear}
+.steam path:nth-child(2){animation-delay:.5s} .steam path:nth-child(3){animation-delay:1s}
+@keyframes stm{from{transform:translateY(8px); opacity:0} 40%{opacity:.9} to{transform:translateY(-16px); opacity:0}}
+.bub circle{animation:bubl .7s infinite alternate} .bub circle:nth-child(2n){animation-delay:.35s}
+@keyframes bubl{from{transform:translateY(0)} to{transform:translateY(-3px); opacity:.2}}
+.kbub{position:absolute; top:10px; inset-inline-start:10px; width:52%; padding:10px 12px 10px 12px; border-radius:18px 18px 18px 4px; background:#fff; color:#5a2f12;
+  font-weight:700; font-size:.86rem; line-height:1.55; text-align:start; box-shadow:0 10px 18px -8px rgba(90,40,10,.45); animation:pop .4s var(--ease)}
+.kbub b{display:inline-grid; place-items:center; width:22px; height:22px; margin-inline-end:6px; border-radius:50%; background:#e8553a; color:#fff; font-size:.75rem; vertical-align:middle}
+.kbub.bad{background:#ffe1d9} .kbub.good{background:#e1f7e8}
+.kring{position:absolute; top:12px; inset-inline-end:12px; width:62px; height:62px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.92); box-shadow:0 8px 16px -8px rgba(90,40,10,.5)}
+.kring svg{position:absolute; inset:5px; transform:rotate(-90deg)}
+.kring .rb{fill:none; stroke:#f4e3c3; stroke-width:5} .kring .rf{fill:none; stroke:#2fb36f; stroke-width:5; stroke-linecap:round; stroke-dasharray:113.1; stroke-dashoffset:113.1; transition:stroke-dashoffset .15s}
+.kring span{position:relative; font-weight:800; font-size:.8rem; color:#2a7a4c; direction:ltr}
+.kmeter{position:relative; width:100%; max-width:440px; height:22px; border-radius:99px; background:linear-gradient(90deg,#fff3c4,#f6cf6a 45%,#d9902e 65%,#7a3b12 85%,#3a1a08); box-shadow:inset 0 2px 4px rgba(0,0,0,.35), 0 0 0 2px #fff6e3}
+.kmeter.pour{background:linear-gradient(90deg,#fff6e3,#f6b38f 60%,#c8402a)} .kmeter.cut{background:linear-gradient(90deg,#fff6e3,#e9c48a 70%,#a8773a)} .kmeter.steam{background:linear-gradient(90deg,#e6f2ff,#fff 50%,#f1c95a 80%,#c99a2c)}
+.kmeter .zone{position:absolute; top:-4px; bottom:-4px; border-radius:8px; border:3px solid #2fb36f; background:rgba(47,179,111,.22); box-shadow:0 0 10px rgba(47,179,111,.6)}
+.kmeter .needle{position:absolute; top:-8px; bottom:-8px; width:6px; margin-inline-start:-3px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #5a2f12, 0 4px 8px rgba(0,0,0,.4); left:0}
+.ktray{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100%; max-width:440px; min-height:12px}
+.kchip{touch-action:none; position:relative; width:74px; padding:8px 4px 6px; border-radius:18px; border:0; font:inherit; font-size:.72rem; font-weight:800; color:#5a2f12; cursor:grab;
+  background:linear-gradient(180deg,#fffaf0,#ffe6b8); box-shadow:0 8px 14px -8px rgba(0,0,0,.6), inset 0 -4px 0 rgba(200,120,40,.3), inset 0 2px 0 #fff; display:flex; flex-direction:column; align-items:center; gap:3px}
+.kchip .ce{font-size:1.75rem; line-height:1; filter:drop-shadow(0 4px 3px rgba(90,40,10,.35))}
+.kchip.used{opacity:.25; pointer-events:none; transform:scale(.9)}
+.kchip.shake{animation:shake .4s; background:linear-gradient(180deg,#ffe1d9,#ffb8a6)}
+.kchip.lift{opacity:.35}
+.kchip .cn{position:absolute; top:-6px; inset-inline-end:-4px; min-width:20px; height:20px; border-radius:10px; background:#e8553a; color:#fff; font-size:.7rem; display:grid; place-items:center}
+.kghost{position:fixed; z-index:60; pointer-events:none; width:74px; margin:-40px 0 0 -37px; transform:scale(1.15) rotate(-4deg); filter:drop-shadow(0 14px 12px rgba(0,0,0,.45))}
+.kbtn{width:100%; max-width:440px; padding:16px; border-radius:20px; border:0; font:800 1.1rem Cairo,sans-serif; color:#fff; cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none;
+  background:linear-gradient(180deg,#ff8a5b,#e8553a); box-shadow:0 8px 0 #a8341f, 0 16px 24px -10px rgba(232,85,58,.8); transition:transform .08s, box-shadow .08s}
+.kbtn.down,.kbtn:active{transform:translateY(6px); box-shadow:0 2px 0 #a8341f, 0 6px 12px -6px rgba(232,85,58,.8)}
+.kbtn.green{background:linear-gradient(180deg,#5ed39a,#2fb36f); box-shadow:0 8px 0 #1d7a4a, 0 16px 24px -10px rgba(47,179,111,.8)}
+.kpop{font:800 18px Cairo,sans-serif; paint-order:stroke; stroke:#fff; stroke-width:4px; animation:kpop 1s forwards}
+@keyframes kpop{from{transform:translateY(0); opacity:1} to{transform:translateY(-34px); opacity:0}}
+.kover{position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(23,18,13,.72); backdrop-filter:blur(3px); border-radius:0}
+.kcard{width:100%; max-width:380px; display:flex; flex-direction:column; align-items:center; gap:10px; padding:22px 18px; border-radius:26px; color:#5a2f12;
+  background:linear-gradient(170deg,#fffaf0,#ffe6b8); box-shadow:0 26px 50px -20px rgba(0,0,0,.8), inset 0 -5px 0 rgba(200,120,40,.25); animation:pop .45s var(--ease)}
+.kcard h2{margin:0; font:700 1.7rem/1.3 var(--f-display); color:#a0461e}
+.kcard p{margin:0; font-weight:600; line-height:1.7; font-size:.92rem}
+.kcard .kc-e{width:86px; height:86px; border-radius:50%; display:grid; place-items:center; font-size:2.9rem; background:radial-gradient(circle at 35% 30%,#fff,#ffd894 60%,#f0a93e); box-shadow:0 12px 20px -8px rgba(150,70,10,.6)}
+.kcard .stars{font-size:2rem; color:#e8902a} .kcard .stars .off{color:rgba(200,120,40,.25)}
+.kd-pts{font-weight:800; font-size:1.2rem} .kd-pts b{font-size:1.6rem; color:#2a7a4c}
+.kcard .xp{padding:10px 12px; background:rgba(255,255,255,.6); border-radius:16px}
+.kcard .xp-row b{color:#a0461e} .kcard .xp-row.bonus b{color:#2a7a4c}
+.kcard .rankup span, .kcard .rankup b{color:#a0461e}
+.kcard .btn{width:100%} .kcard .btn:not(.primary){background:#fff; color:#5a2f12; border-color:#f0c27a}
+@media (max-width:380px){ .kbub{font-size:.8rem; width:58%} .kchip{width:66px} }
+.kcard .rank-next{color:#8a5a33; font-weight:700}
+.kchip,.kbtn,.kwrap{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -340,6 +429,9 @@ h2{margin:0; font:700 1.55rem/1.6 var(--f-display); color:var(--ink); text-wrap:
 
       <h3 class="sec-t">المراحل</h3>
       <ol class="path" id="path"></ol>
+
+      <h3 class="sec-t">مطبخ المحترفات 👩‍🍳</h3>
+      <div class="kcards" id="kCards"></div>
 
       <h3 class="sec-t">ألعاب للتسلية</h3>
       <div class="modes">
@@ -402,6 +494,280 @@ h2{margin:0; font:700 1.55rem/1.6 var(--f-display); color:var(--ink); text-wrap:
       </div>
       <h3 class="recap-title">أطباق هذه الجولة</h3>
       <ul class="recap" id="recap"></ul>
+    </section>
+    <section id="kitchen" class="screen" hidden>
+      <div class="ktop">
+        <button class="quit" id="kQuit" type="button" aria-label="الصفحة الرئيسية">🏠</button>
+        <div class="kt-mid"><b id="kName">المطبخ</b><span id="kStep">خطوة 1</span></div>
+        <span class="pts kpts">⭐ <b id="kPts">0</b></span>
+        <span class="ktime" id="kTime">0:00</span>
+      </div>
+      <div class="ksteps" id="kDots"></div>
+      <div class="kwrap" id="kWrap">
+        <svg id="kSvg" class="ksvg" viewBox="0 0 360 440" aria-hidden="true">
+          <defs>
+            <filter id="kSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#6b3a10" flood-opacity=".32"/></filter>
+            <filter id="kSh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#4a2508" flood-opacity=".35"/></filter>
+            <filter id="kBlur"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="kGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <pattern id="kTile" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#f4e3c3"/><rect x="1.5" y="1.5" width="27" height="27" rx="5" fill="#fff6e3"/><path d="M15 7 L23 15 L15 23 L7 15Z" fill="#7cc4b6" opacity=".35"/></pattern>
+            <radialGradient id="kLight" cx=".85" cy=".05" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8a4b1a" stop-opacity=".18"/></radialGradient>
+            <linearGradient id="kTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dcaa"/><stop offset=".55" stop-color="#efc98a"/><stop offset="1" stop-color="#e2b06a"/></linearGradient>
+            <linearGradient id="kEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f22" stop-opacity=".45"/><stop offset="1" stop-color="#8a4f22" stop-opacity="0"/></linearGradient>
+            <radialGradient id="kFloor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5a2e0c" stop-opacity=".38"/><stop offset="1" stop-color="#5a2e0c" stop-opacity="0"/></radialGradient>
+            <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient>
+            <radialGradient id="kSkin" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffd7b5"/><stop offset=".7" stop-color="#f0b183"/><stop offset="1" stop-color="#d98f5f"/></radialGradient>
+            <linearGradient id="kScarf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a76"/><stop offset=".55" stop-color="#f26a4b"/><stop offset="1" stop-color="#c9452d"/></linearGradient>
+            <linearGradient id="kDress" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f7f55"/><stop offset=".4" stop-color="#3cb37f"/><stop offset="1" stop-color="#1a6b47"/></linearGradient>
+            <linearGradient id="kApron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e3d8"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#ddd5c6"/></linearGradient>
+            <linearGradient id="kEnamel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4fae"/><stop offset=".28" stop-color="#7fb4ff"/><stop offset=".45" stop-color="#3a7be6"/><stop offset="1" stop-color="#173f8c"/></linearGradient>
+            <linearGradient id="kSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a96a6"/><stop offset=".3" stop-color="#f2f6fa"/><stop offset=".55" stop-color="#b8c3cf"/><stop offset="1" stop-color="#6c7887"/></linearGradient>
+            <linearGradient id="kIron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2d33"/><stop offset=".35" stop-color="#5c636e"/><stop offset="1" stop-color="#1f2126"/></linearGradient>
+            <linearGradient id="kWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6a466"/><stop offset=".6" stop-color="#cf8748"/><stop offset="1" stop-color="#b06b33"/></linearGradient>
+            <linearGradient id="kWoodD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3f18"/><stop offset=".35" stop-color="#b8692f"/><stop offset="1" stop-color="#6a3514"/></linearGradient>
+            <linearGradient id="kCera" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9e2ec"/><stop offset=".3" stop-color="#ffffff"/><stop offset="1" stop-color="#c3cfdc"/></linearGradient>
+            <radialGradient id="kOnion" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e7a9d9"/><stop offset=".55" stop-color="#b0629f"/><stop offset="1" stop-color="#6e2f68"/></radialGradient>
+            <radialGradient id="kSpud" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f6d79a"/><stop offset=".6" stop-color="#dcab62"/><stop offset="1" stop-color="#a8773a"/></radialGradient>
+            <radialGradient id="kCous" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff0b0"/><stop offset=".7" stop-color="#f1c95a"/><stop offset="1" stop-color="#c99a2c"/></radialGradient>
+            <radialGradient id="kFlame" cx=".5" cy=".8" r=".7"><stop offset="0" stop-color="#fff3a0"/><stop offset=".45" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+            <pattern id="kGrain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff6cf" opacity=".9"/><circle cx="5.5" cy="5" r="1" fill="#b8861f" opacity=".55"/></pattern>
+            <clipPath id="kOnClip"><ellipse cx="0" cy="0" rx="30" ry="27"/></clipPath>
+          </defs>
+
+          <!-- wall -->
+          <rect width="360" height="222" fill="url(#kTile)"/>
+          <rect width="360" height="222" fill="url(#kLight)"/>
+          <!-- window -->
+          <g filter="url(#kSh2)">
+            <rect x="196" y="22" width="136" height="92" rx="12" fill="#fff" />
+            <rect x="204" y="30" width="120" height="76" rx="8" fill="url(#kSky)"/>
+            <circle cx="300" cy="50" r="13" fill="#ffe27a" filter="url(#kGlow)"/>
+            <path d="M204 92 q28 -22 56 -6 q26 -18 64 2 v18 h-120z" fill="#8fd18a"/>
+            <path d="M264 30 v76 M204 68 h120" stroke="#fff" stroke-width="5"/>
+          </g>
+          <!-- shelf -->
+          <g filter="url(#kSh2)">
+            <rect x="196" y="150" width="140" height="9" rx="3" fill="url(#kWoodD)"/>
+            <rect x="206" y="124" width="22" height="26" rx="6" fill="#f2b35b"/><rect x="204" y="120" width="26" height="7" rx="3" fill="#c2672a"/>
+            <rect x="238" y="116" width="26" height="34" rx="7" fill="#ffffff" opacity=".9"/><rect x="236" y="112" width="30" height="7" rx="3" fill="#2f9e6b"/><rect x="242" y="130" width="18" height="12" rx="3" fill="#e8553a" opacity=".8"/>
+            <path d="M282 150 q-3 -26 14 -30 q17 4 14 30z" fill="#d94e3a"/><rect x="291" y="114" width="10" height="8" rx="2" fill="#8a4f22"/>
+            <rect x="316" y="128" width="14" height="22" rx="5" fill="#7cc4b6"/>
+          </g>
+          <!-- cook -->
+          <g id="kCook" transform="translate(96,0)">
+            <ellipse cx="0" cy="222" rx="70" ry="8" fill="url(#kFloor)"/>
+            <path d="M-62 222 Q-60 168 -22 160 L22 160 Q60 168 62 222Z" fill="url(#kDress)"/>
+            <path d="M-34 222 Q-36 186 -22 176 L22 176 Q36 186 34 222Z" fill="url(#kApron)"/>
+            <path d="M-22 176 Q-24 166 -14 162 M22 176 Q24 166 14 162" stroke="#e7dfd0" stroke-width="5" fill="none"/>
+            <rect x="-12" y="196" width="24" height="16" rx="4" fill="#f26a4b" opacity=".85"/>
+            <!-- scarf back + drape -->
+            <path d="M-46 118 Q-50 66 0 60 Q50 66 46 118 Q50 150 30 170 Q0 182 -30 170 Q-50 150 -46 118Z" fill="url(#kScarf)"/>
+            <path d="M-30 150 Q-10 176 24 168" stroke="#b83c27" stroke-width="2" fill="none" opacity=".5"/>
+            <!-- face -->
+            <ellipse cx="0" cy="116" rx="31" ry="34" fill="url(#kSkin)"/>
+            <ellipse cx="0" cy="116" rx="33" ry="36" fill="none" stroke="url(#kScarf)" stroke-width="7"/>
+            <path d="M-34 100 Q0 70 34 100 Q20 86 0 86 Q-20 86 -34 100Z" fill="url(#kScarf)"/>
+            <path d="M-26 96 Q0 80 26 96" stroke="#ffb59a" stroke-width="2" fill="none" opacity=".7"/>
+            <g id="kBrows"><path d="M-19 103 q7 -5 13 0" stroke="#5a3418" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M6 103 q7 -5 13 0" stroke="#5a3418" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+            <g id="kEyes" class="keyes"><ellipse cx="-12" cy="114" rx="4.2" ry="5.4" fill="#3a220f"/><ellipse cx="12" cy="114" rx="4.2" ry="5.4" fill="#3a220f"/><circle cx="-10.5" cy="112" r="1.5" fill="#fff"/><circle cx="13.5" cy="112" r="1.5" fill="#fff"/></g>
+            <ellipse cx="-20" cy="126" rx="6" ry="4" fill="#ff8a7a" opacity=".45"/><ellipse cx="20" cy="126" rx="6" ry="4" fill="#ff8a7a" opacity=".45"/>
+            <path d="M-2 118 q2 5 5 2" stroke="#c97a4c" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <g id="kMouth">
+              <path class="m-smile" d="M-10 130 Q0 139 10 130" stroke="#7a2e18" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path class="m-happy" d="M-12 128 Q0 144 12 128 Z" fill="#7a2e18"/>
+              <ellipse class="m-oh" cx="0" cy="133" rx="5" ry="6" fill="#7a2e18"/>
+            </g>
+          </g>
+          <!-- counter -->
+          <rect y="214" width="360" height="12" fill="#c98a4c"/>
+          <rect y="216" width="360" height="5" fill="#fff" opacity=".35"/>
+          <rect y="224" width="360" height="216" fill="url(#kTop)"/>
+          <rect y="224" width="360" height="26" fill="url(#kEdge)"/>
+          <path d="M0 300 Q180 286 360 300 M0 380 Q180 362 360 380" stroke="#fff" stroke-opacity=".18" stroke-width="10" fill="none"/>
+
+          <!-- ===== props ===== -->
+          <!-- board -->
+          <g id="pBoard" class="prop" transform="translate(180,346) scale(1.3)">
+            <ellipse cx="0" cy="34" rx="92" ry="14" fill="url(#kFloor)"/>
+            <rect x="-86" y="-34" width="172" height="74" rx="18" fill="#9a5726"/>
+            <rect x="-86" y="-40" width="172" height="72" rx="18" fill="url(#kWood)"/>
+            <path d="M-70 -24 q60 -6 130 2 M-74 -4 q70 -8 140 4 M-70 16 q60 -4 128 2" stroke="#a86230" stroke-width="1.4" fill="none" opacity=".45"/>
+            <circle cx="72" cy="-24" r="5" fill="#9a5726"/>
+          </g>
+          <!-- onion -->
+          <g id="pOnion" class="prop" transform="translate(180,334) scale(1.4)">
+            <g id="onWhole" filter="url(#kSh2)">
+              <ellipse cx="0" cy="0" rx="30" ry="27" fill="url(#kOnion)"/>
+              <path d="M-14 -22 q-6 22 0 46 M0 -27 v54 M14 -22 q6 22 0 46" stroke="#5c2557" stroke-width="1.4" fill="none" opacity=".45"/>
+              <path d="M-3 -27 q3 -14 9 -16 q-3 6 -2 16z" fill="#7fbf4e"/>
+              <ellipse cx="-11" cy="-11" rx="8" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 -11 -11)"/>
+              <g id="onCuts" clip-path="url(#kOnClip)"></g>
+            </g>
+            <g id="onSlices" filter="url(#kSh2)">
+              <g transform="translate(-40,6) rotate(-12)"><ellipse rx="13" ry="9" fill="#e6b8dd"/><ellipse rx="9" ry="6" fill="none" stroke="#b0629f" stroke-width="1.6"/><ellipse rx="4.5" ry="3" fill="none" stroke="#b0629f" stroke-width="1.4"/></g>
+              <g transform="translate(-12,-6) rotate(8)"><ellipse rx="13" ry="9" fill="#ecc3e3"/><ellipse rx="9" ry="6" fill="none" stroke="#b0629f" stroke-width="1.6"/><ellipse rx="4.5" ry="3" fill="none" stroke="#b0629f" stroke-width="1.4"/></g>
+              <g transform="translate(16,8) rotate(-4)"><ellipse rx="13" ry="9" fill="#e6b8dd"/><ellipse rx="9" ry="6" fill="none" stroke="#b0629f" stroke-width="1.6"/><ellipse rx="4.5" ry="3" fill="none" stroke="#b0629f" stroke-width="1.4"/></g>
+              <g transform="translate(44,-4) rotate(14)"><ellipse rx="13" ry="9" fill="#ecc3e3"/><ellipse rx="9" ry="6" fill="none" stroke="#b0629f" stroke-width="1.6"/><ellipse rx="4.5" ry="3" fill="none" stroke="#b0629f" stroke-width="1.4"/></g>
+            </g>
+          </g>
+          <!-- potato slices to cut -->
+          <g id="pSlices" class="prop" transform="translate(180,340) scale(1.3)">
+            <g class="sl" data-i="0" transform="translate(-52,0)"><ellipse cy="10" rx="24" ry="9" fill="#b98545"/><ellipse rx="24" ry="22" fill="url(#kSpud)" filter="url(#kSh2)"/><line class="cutl" x1="0" y1="-22" x2="0" y2="-22" stroke="#7a4b1c" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="sl" data-i="1" transform="translate(0,0)"><ellipse cy="10" rx="24" ry="9" fill="#b98545"/><ellipse rx="24" ry="22" fill="url(#kSpud)" filter="url(#kSh2)"/><line class="cutl" x1="0" y1="-22" x2="0" y2="-22" stroke="#7a4b1c" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="sl" data-i="2" transform="translate(52,0)"><ellipse cy="10" rx="24" ry="9" fill="#b98545"/><ellipse rx="24" ry="22" fill="url(#kSpud)" filter="url(#kSh2)"/><line class="cutl" x1="0" y1="-22" x2="0" y2="-22" stroke="#7a4b1c" stroke-width="3" stroke-linecap="round"/></g>
+            <g id="pKnife" transform="translate(0,-74)"><g id="knifeIn" filter="url(#kSh2)">
+              <path d="M-4 0 L-4 52 Q6 58 10 48 L10 0Z" fill="url(#kSteel)"/>
+              <rect x="-6" y="-38" width="18" height="40" rx="6" fill="#2b2b2b"/><circle cx="3" cy="-26" r="2" fill="#ccc"/><circle cx="3" cy="-12" r="2" fill="#ccc"/>
+            </g></g>
+          </g>
+          <!-- stove + pot -->
+          <g id="pStove" class="prop" transform="translate(250,350)">
+            <ellipse cx="0" cy="56" rx="96" ry="18" fill="url(#kFloor)"/>
+            <rect x="-86" y="20" width="172" height="40" rx="14" fill="#3c4048"/>
+            <rect x="-86" y="14" width="172" height="40" rx="14" fill="url(#kIron)"/>
+            <circle cx="-62" cy="40" r="6" fill="#d9d9d9"/><circle cx="62" cy="40" r="6" fill="#d9d9d9"/>
+            <ellipse id="flame" class="flame" cx="0" cy="14" rx="56" ry="14" fill="url(#kFlame)"/>
+          </g>
+          <g id="pPot" class="prop" transform="translate(250,312)" data-target="pot">
+            <ellipse class="tgl" cx="0" cy="-30" rx="80" ry="28" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>
+            <rect x="-88" y="-22" width="22" height="12" rx="6" fill="#16367a"/><rect x="66" y="-22" width="22" height="12" rx="6" fill="#16367a"/>
+            <path d="M-70 -30 L-64 42 Q0 62 64 42 L70 -30Z" fill="url(#kEnamel)" filter="url(#kSh)"/>
+            <path d="M-50 -18 Q-52 18 -44 40" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>
+            <ellipse cx="0" cy="-30" rx="70" ry="22" fill="#1a4596"/>
+            <ellipse cx="0" cy="-30" rx="70" ry="22" fill="none" stroke="#9cc4ff" stroke-width="3"/>
+            <ellipse id="potIn" cx="0" cy="-26" rx="62" ry="17" fill="#2a5db8"/>
+            <ellipse id="potShine" cx="-20" cy="-30" rx="18" ry="4" fill="#fff" opacity="0"/>
+            <g id="potBits"></g>
+            <g id="kaskas" opacity="0">
+              <path d="M-62 -34 L-58 -76 Q0 -90 58 -76 L62 -34 Q0 -18 -62 -34Z" fill="url(#kSteel)" filter="url(#kSh2)"/>
+              <g fill="#7b8794" opacity=".7"><circle cx="-36" cy="-48" r="2.4"/><circle cx="-18" cy="-46" r="2.4"/><circle cx="0" cy="-45" r="2.4"/><circle cx="18" cy="-46" r="2.4"/><circle cx="36" cy="-48" r="2.4"/><circle cx="-26" cy="-60" r="2.4"/><circle cx="-8" cy="-58" r="2.4"/><circle cx="10" cy="-58" r="2.4"/><circle cx="28" cy="-60" r="2.4"/></g>
+              <ellipse cx="0" cy="-77" rx="58" ry="14" fill="#9aa6b3"/>
+              <ellipse cx="0" cy="-75" rx="52" ry="11" fill="url(#kCous)"/><ellipse cx="0" cy="-75" rx="52" ry="11" fill="url(#kGrain)"/>
+            </g>
+            <g id="steam" class="steam" opacity=".0">
+              <path d="M-26 -60 q-10 -18 0 -34 q10 -16 0 -32"/><path d="M0 -64 q-10 -18 0 -34 q10 -16 0 -32"/><path d="M26 -60 q-10 -18 0 -34 q10 -16 0 -32"/>
+            </g>
+          </g>
+          <!-- spoon (stir) -->
+          <g id="pSpoon" class="prop" transform="translate(250,290)" pointer-events="none">
+            <g filter="url(#kSh2)"><rect x="-4" y="-92" width="9" height="84" rx="4" fill="url(#kWoodD)" transform="rotate(14)"/><ellipse cx="0" cy="-4" rx="13" ry="9" fill="#c27a3e"/></g>
+          </g>
+          <!-- gasaa (wooden bowl with couscous) -->
+          <g id="pGasaa" class="prop" transform="translate(180,350)" data-target="gasaa">
+            <ellipse cx="0" cy="60" rx="120" ry="20" fill="url(#kFloor)"/>
+            <path d="M-110 -6 Q-104 62 0 66 Q104 62 110 -6Z" fill="url(#kWoodD)" filter="url(#kSh)"/>
+            <path d="M-90 10 Q-80 46 -30 56" stroke="#fff" stroke-width="5" opacity=".25" fill="none" stroke-linecap="round"/>
+            <ellipse cx="0" cy="-6" rx="110" ry="30" fill="#8a4a1c"/>
+            <ellipse cx="0" cy="-4" rx="100" ry="25" fill="#6a3514"/>
+            <g id="gasaaIn"><ellipse cx="0" cy="-2" rx="96" ry="22" fill="url(#kCous)"/><ellipse cx="0" cy="-2" rx="96" ry="22" fill="url(#kGrain)"/></g>
+            <g id="gasaaGrains"></g>
+          </g>
+          <!-- mixing bowl -->
+          <g id="pBowl" class="prop" transform="translate(180,350)" data-target="bowl">
+            <ellipse class="tgl" cx="0" cy="-10" rx="92" ry="30" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>
+            <ellipse cx="0" cy="58" rx="100" ry="18" fill="url(#kFloor)"/>
+            <path d="M-86 -10 Q-80 60 0 62 Q80 60 86 -10Z" fill="url(#kCera)" filter="url(#kSh)"/>
+            <path d="M-80 18 Q0 34 80 18" stroke="#5b8def" stroke-width="7" fill="none" opacity=".8"/>
+            <ellipse cx="0" cy="-10" rx="86" ry="26" fill="#eef3f8"/>
+            <ellipse cx="0" cy="-8" rx="78" ry="21" fill="#cfdae6"/>
+            <g id="bowlIn"></g>
+          </g>
+          <!-- water bowl -->
+          <g id="pWater" class="prop" transform="translate(180,350)" data-target="waterbowl">
+            <ellipse class="tgl" cx="0" cy="-10" rx="92" ry="30" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>
+            <ellipse cx="0" cy="58" rx="100" ry="18" fill="url(#kFloor)"/>
+            <path d="M-86 -10 Q-80 60 0 62 Q80 60 86 -10Z" fill="url(#kCera)" filter="url(#kSh)"/>
+            <ellipse cx="0" cy="-10" rx="86" ry="26" fill="#eef3f8"/>
+            <ellipse cx="0" cy="-6" rx="78" ry="21" fill="#8fd0ff" opacity=".85"/>
+            <ellipse cx="-24" cy="-10" rx="22" ry="4" fill="#fff" opacity=".6"/>
+            <g id="waterIn"></g>
+          </g>
+          <!-- three potatoes to stuff -->
+          <g id="pSpuds" class="prop" transform="translate(180,290)">
+            <g data-target="s1" transform="translate(-100,0)"><ellipse cx="0" cy="22" rx="36" ry="8" fill="url(#kFloor)"/><ellipse rx="30" ry="22" fill="url(#kSpud)" filter="url(#kSh2)"/><path d="M-18 -2 q18 -8 36 0" stroke="#7a4b1c" stroke-width="3" fill="none"/><g class="fill" opacity="0"><path d="M-17 -3 q17 -12 34 0 q-17 6 -34 0z" fill="#9c3d22"/><circle cx="-6" cy="-5" r="2" fill="#4c9a3a"/><circle cx="6" cy="-6" r="2" fill="#4c9a3a"/></g><ellipse class="tgl" rx="38" ry="28" fill="none" stroke="#fff" stroke-width="4" opacity="0"/></g>
+            <g data-target="s2" transform="translate(0,0)"><ellipse cx="0" cy="22" rx="36" ry="8" fill="url(#kFloor)"/><ellipse rx="30" ry="22" fill="url(#kSpud)" filter="url(#kSh2)"/><path d="M-18 -2 q18 -8 36 0" stroke="#7a4b1c" stroke-width="3" fill="none"/><g class="fill" opacity="0"><path d="M-17 -3 q17 -12 34 0 q-17 6 -34 0z" fill="#9c3d22"/><circle cx="-6" cy="-5" r="2" fill="#4c9a3a"/><circle cx="6" cy="-6" r="2" fill="#4c9a3a"/></g><ellipse class="tgl" rx="38" ry="28" fill="none" stroke="#fff" stroke-width="4" opacity="0"/></g>
+            <g data-target="s3" transform="translate(100,0)"><ellipse cx="0" cy="22" rx="36" ry="8" fill="url(#kFloor)"/><ellipse rx="30" ry="22" fill="url(#kSpud)" filter="url(#kSh2)"/><path d="M-18 -2 q18 -8 36 0" stroke="#7a4b1c" stroke-width="3" fill="none"/><g class="fill" opacity="0"><path d="M-17 -3 q17 -12 34 0 q-17 6 -34 0z" fill="#9c3d22"/><circle cx="-6" cy="-5" r="2" fill="#4c9a3a"/><circle cx="6" cy="-6" r="2" fill="#4c9a3a"/></g><ellipse class="tgl" rx="38" ry="28" fill="none" stroke="#fff" stroke-width="4" opacity="0"/></g>
+          </g>
+          <!-- coating plates -->
+          <g id="pCoat" class="prop" transform="translate(180,350)">
+            <g data-target="c1" transform="translate(-112,0)"><ellipse cx="0" cy="18" rx="54" ry="14" fill="url(#kFloor)"/><ellipse rx="50" ry="20" fill="url(#kCera)" filter="url(#kSh2)"/><ellipse rx="38" ry="14" fill="#fbf8f1"/><text y="44" text-anchor="middle" class="ksvgt">دقيق</text><ellipse class="tgl" rx="56" ry="25" fill="none" stroke="#fff" stroke-width="4" opacity="0"/><g class="got"></g></g>
+            <g data-target="c2" transform="translate(0,0)"><ellipse cx="0" cy="18" rx="54" ry="14" fill="url(#kFloor)"/><ellipse rx="50" ry="20" fill="url(#kCera)" filter="url(#kSh2)"/><ellipse rx="38" ry="14" fill="#ffe9a8"/><ellipse cx="-8" cy="-2" rx="12" ry="5" fill="#fff6d6"/><text y="44" text-anchor="middle" class="ksvgt">بياض بيض</text><ellipse class="tgl" rx="56" ry="25" fill="none" stroke="#fff" stroke-width="4" opacity="0"/><g class="got"></g></g>
+            <g data-target="c3" transform="translate(112,0)"><ellipse cx="0" cy="18" rx="54" ry="14" fill="url(#kFloor)"/><ellipse rx="50" ry="20" fill="url(#kCera)" filter="url(#kSh2)"/><ellipse rx="38" ry="14" fill="#d79a4e"/><ellipse rx="38" ry="14" fill="url(#kGrain)" opacity=".6"/><text y="44" text-anchor="middle" class="ksvgt">بقسماط</text><ellipse class="tgl" rx="56" ry="25" fill="none" stroke="#fff" stroke-width="4" opacity="0"/><g class="got"></g></g>
+          </g>
+          <!-- frying pan -->
+          <g id="pPan" class="prop" transform="translate(250,318)">
+            <rect x="60" y="-14" width="72" height="14" rx="7" fill="#22252b" transform="rotate(-8)"/>
+            <ellipse cx="0" cy="8" rx="74" ry="26" fill="#1c1f24" filter="url(#kSh)"/>
+            <ellipse cx="0" cy="2" rx="70" ry="23" fill="url(#kIron)"/>
+            <ellipse cx="0" cy="4" rx="60" ry="18" fill="#f2c447" opacity=".9"/>
+            <g id="panIn"><ellipse class="fr" cx="-30" cy="4" rx="18" ry="10" fill="#f3dfa1"/><ellipse class="fr" cx="0" cy="0" rx="18" ry="10" fill="#f3dfa1"/><ellipse class="fr" cx="30" cy="6" rx="18" ry="10" fill="#f3dfa1"/></g>
+            <g class="bub" fill="#fff" opacity=".7"><circle cx="-44" cy="8" r="2"/><circle cx="-14" cy="12" r="1.6"/><circle cx="16" cy="-2" r="2.2"/><circle cx="44" cy="10" r="1.8"/></g>
+          </g>
+          <!-- oven -->
+          <g id="pOven" class="prop" transform="translate(180,326)">
+            <ellipse cx="0" cy="98" rx="130" ry="16" fill="url(#kFloor)"/>
+            <rect x="-120" y="-60" width="240" height="152" rx="20" fill="#d9dee5" filter="url(#kSh)"/>
+            <rect x="-120" y="-60" width="240" height="30" rx="16" fill="#eef2f6"/>
+            <circle cx="-90" cy="-45" r="8" fill="#9aa4b0"/><circle cx="-62" cy="-45" r="8" fill="#9aa4b0"/><rect x="40" y="-52" width="64" height="14" rx="5" fill="#2b2f36"/><text id="ovenT" x="72" y="-41" text-anchor="middle" fill="#7cf29a" font-size="11" font-family="monospace">180°</text>
+            <rect x="-100" y="-20" width="200" height="98" rx="14" fill="#2b2f36"/>
+            <rect id="ovenWin" x="-90" y="-12" width="180" height="82" rx="10" fill="#ff9a3c" opacity=".25"/>
+            <g id="ovenIn"><rect x="-60" y="30" width="120" height="16" rx="6" fill="#8a96a6"/><ellipse class="fr" cx="-30" cy="28" rx="20" ry="9" fill="#d9a24c"/><ellipse class="fr" cx="0" cy="26" rx="20" ry="9" fill="#d9a24c"/><ellipse class="fr" cx="30" cy="28" rx="20" ry="9" fill="#d9a24c"/></g>
+            <rect x="-60" y="-28" width="120" height="7" rx="3" fill="#aeb6c1"/>
+            <rect x="-90" y="-12" width="180" height="82" rx="10" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+          </g>
+          <!-- serving plate -->
+          <g id="pPlate" class="prop" transform="translate(180,352)" data-target="plate">
+            <ellipse class="tgl" cx="0" cy="0" rx="120" ry="44" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>
+            <ellipse cx="0" cy="30" rx="128" ry="22" fill="url(#kFloor)"/>
+            <ellipse cx="0" cy="8" rx="116" ry="38" fill="#c3cfdc" filter="url(#kSh)"/>
+            <ellipse cx="0" cy="2" rx="116" ry="38" fill="url(#kCera)"/>
+            <ellipse cx="0" cy="2" rx="96" ry="30" fill="none" stroke="#5b8def" stroke-width="3" opacity=".6"/>
+            <path d="M-80 0 Q-60 -42 0 -48 Q60 -42 80 0 Q0 22 -80 0Z" fill="url(#kCous)"/>
+            <path d="M-80 0 Q-60 -42 0 -48 Q60 -42 80 0 Q0 22 -80 0Z" fill="url(#kGrain)"/>
+            <g id="plateGhee" opacity="0"><ellipse cx="-24" cy="-26" rx="16" ry="5" fill="#ffe680" opacity=".8"/><ellipse cx="22" cy="-18" rx="12" ry="4" fill="#ffe680" opacity=".8"/></g>
+            <path id="plateSauce" d="M-62 -10 Q-46 -36 0 -40 Q46 -36 62 -10 Q0 4 -62 -10Z" fill="#c8402a" opacity="0"/>
+            <g id="plateMeat" opacity="0" filter="url(#kSh2)"><path d="M-30 -44 q8 -18 30 -16 q24 2 28 18 q-26 12 -58 -2z" fill="#9c3d22"/><path d="M-22 -48 q14 -8 34 -4" stroke="#d9805e" stroke-width="3" fill="none"/></g>
+            <g id="plateOnion" opacity="0"><path d="M-50 -14 q10 -6 20 0 M-10 -28 q10 -6 20 0 M24 -12 q10 -6 20 0 M-30 -32 q8 -5 16 0" stroke="#f3c5a0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          </g>
+          <!-- ladle (pour) -->
+          <g id="pLadle" class="prop" transform="translate(250,250)">
+            <g id="ladleIn" filter="url(#kSh2)">
+              <rect x="-2" y="-70" width="8" height="70" rx="4" fill="url(#kSteel)" transform="rotate(30)"/>
+              <path d="M-26 0 Q-24 24 0 26 Q24 24 26 0Z" fill="url(#kSteel)"/><ellipse cx="0" cy="0" rx="26" ry="8" fill="#c8402a"/>
+            </g>
+            <path id="stream" d="M-22 14 Q-48 60 -70 96" stroke="#c8402a" stroke-width="7" fill="none" stroke-linecap="round" opacity="0"/>
+          </g>
+          <g id="kFx"></g>
+          <g id="kTrail"></g>
+        </svg>
+        <div class="kbub" id="kBub"><b id="kSayN">1</b><span id="kSay"></span></div>
+        <div class="kring" id="kRing" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rb"/><circle cx="22" cy="22" r="18" class="rf" id="kRingF"/></svg><span id="kRingT">0%</span></div>
+      </div>
+      <div class="kmeter" id="kMeter" hidden><i class="zone" id="kZone"></i><i class="needle" id="kNeedle"></i></div>
+      <div class="ktray" id="kTray"></div>
+      <button class="kbtn" id="kAct" type="button" hidden>اضغطي</button>
+
+      <div class="kover" id="kIntro" hidden>
+        <div class="kcard">
+          <div class="kc-e" id="kiE">🥣</div>
+          <h2 id="kiN">كسكسي بالبصلة</h2>
+          <p id="kiD"></p>
+          <button class="btn primary" id="kiGo" type="button">يلا نطبخوا</button>
+        </div>
+      </div>
+      <div class="kover" id="kDone" hidden>
+        <div class="kcard">
+          <div class="kc-e" id="kdE">🍽️</div>
+          <h2 id="kdT">بالصحة والعافية!</h2>
+          <div class="stars big" id="kdStars"></div>
+          <div class="kd-pts">+<b id="kdPts">0</b> نقطة</div>
+          <div class="xp" id="kdXp"></div>
+          <div class="rankup" id="kdUp" hidden></div>
+          <button class="btn primary" id="kdAgain" type="button">اطبخيها مرة تانية</button>
+          <button class="btn" id="kdHome" type="button">الرئيسية</button>
+          <a class="btn site" id="kdRec" href="#" target="_blank" rel="noopener">الوصفة كاملة في الموقع ↗</a>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -732,7 +1098,7 @@ h2{margin:0; font:700 1.55rem/1.6 var(--f-display); color:var(--ink); text-wrap:
 
   /* ---------- Screens ---------- */
   function showScreen(name){
-    ['home','play','result'].forEach(function(n){
+    ['home','play','result','kitchen'].forEach(function(n){
       var s = $(n); s.hidden = (n !== name);
       if(n === name){ s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; }
     });
@@ -787,6 +1153,7 @@ h2{margin:0; font:700 1.55rem/1.6 var(--f-display); color:var(--ink); text-wrap:
     $('brand').href = CFG.siteUrl || '#';
     $('rSite').href = CFG.siteUrl || '#';
     $('rFridge').href = CFG.fridgeUrl || CFG.siteUrl || '#';
+    renderKitchenCards();
   }
 
   function startGame(mode, stage){
@@ -1220,8 +1587,634 @@ h2{margin:0; font:700 1.55rem/1.6 var(--f-display); color:var(--ink); text-wrap:
   $('modal').addEventListener('click', function(e){ if(e.target === $('modal')) closeVideo(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('modal').hidden) closeVideo(); });
 
+  /* ===================== مطبخ المحترفات ===================== */
+  var KCUST = {
+    onion_cut: { t: 'البصل المقطّع', e: '🧅' },
+    potato_cut: { t: 'شرايح البطاطا', e: '🥔' },
+    kaskas: { t: 'الكسكاس', e: '🍲' },
+    filling: { t: 'الحشوة', e: '🥩' },
+    mb: { t: 'شريحة محشية', e: '🥔' },
+    water: { t: 'ماء مغلي', e: '💧' },
+    onion: { t: 'بصل مفروم', e: '🧅' }
+  };
+  var KDISH = [
+    { id: 'couscous_onion', n: 'كسكسي بالبصلة', e: '🥣', need: 3, par: 170, pts: 20,
+      steps: [
+        { t: 'chop', say: 'نبدأوا بالبصلة: قطّعيها، اسحبي صبعك عليها 4 مرات', props: ['board', 'onion'], n: 4 },
+        { t: 'drag', say: 'حطّي في الطنجرة بالترتيب: الزيت، بعدين البصل، بعدين الفلفل الأخضر', props: ['stove', 'pot'], target: 'pot',
+          items: ['oil', 'onion_cut', 'green_pepper', 'sugar'], seq: [['oil'], ['onion_cut'], ['green_pepper']] },
+        { t: 'stir', say: 'شطشطيه: دوّري المغرف في الطنجرة لين يذبل البصل ويحمار', props: ['stove', 'pot', 'spoon'], from: '#efd59a', to: '#d99a3a', turns: 3 },
+        { t: 'drag', say: 'زيدي معجون الطماطم والفلفل الأحمر والبزار والملح، بعدهم اللحم، وآخر حاجة الماء المغلي', props: ['stove', 'pot'], target: 'pot',
+          items: ['tomato_paste', 'red_pepper', 'bzar', 'salt', 'meat', 'water', 'vanilla'], seq: [['tomato_paste', 'red_pepper', 'bzar', 'salt'], ['meat'], ['water']] },
+        { t: 'rub', say: 'افركي الكسكسي بالزيت والملح: حرّكي صبعك يمين وشمال على القصعة', props: ['gasaa'], at: [180, 346], n: 10 },
+        { t: 'drag', say: 'ركّبي الكسكاس بالكسكسي فوق الطنجرة', props: ['stove', 'pot'], target: 'pot', items: ['kaskas'], seq: [['kaskas']] },
+        { t: 'heat', mode: 'steam', say: 'خلّيه يتبخّر، ولما يطلع البخار قوي من فوق الكسكسي نزّليه', props: ['stove', 'pot'], btn: 'نزّليه', zone: [0.62, 0.8], dur: 6.5 },
+        { t: 'drag', say: 'في الصحن: زيدي السمن وماء الزهر، وبعدهم حطّي اللحم فوقه', props: ['plate'], target: 'plate',
+          items: ['ghee', 'orange_blossom', 'meat', 'sugar'], seq: [['ghee', 'orange_blossom'], ['meat']] },
+        { t: 'hold', mode: 'pour', say: 'اسقيه بالبصلة: اضغطي وخلّي صبعك، وسيبي لما يوصل للخانة الخضرا', props: ['plate', 'ladle'], btn: 'اضغطي وخلّي 🥄', zone: [0.6, 0.8], dur: 2.4 }
+      ] },
+    { id: 'mubattan', n: 'المبطن الليبي', e: '🥔', need: 4, par: 170, pts: 25,
+      steps: [
+        { t: 'hold', mode: 'cut', say: 'قطّعي كل شريحة بطاطا للنص بس: اضغطي على السكين وسيبي في الخانة الخضرا', props: ['board', 'slices'], btn: 'اضغطي وخلّي 🔪', zone: [0.42, 0.6], dur: 1.7, reps: 3 },
+        { t: 'drag', say: 'انقعي الشرايح في ماء وملح: الملح الأول، بعدين البطاطا', props: ['water'], target: 'waterbowl',
+          items: ['salt', 'potato_cut', 'sugar'], seq: [['salt'], ['potato_cut']] },
+        { t: 'drag', say: 'الحشوة: حطّي في الطاسة المفروم والبصل والبزار ومعجون الطماطم والبيض والبقدونس', props: ['bowl'], target: 'bowl',
+          items: ['minced_meat', 'onion', 'bzar', 'tomato_paste', 'eggs', 'parsley', 'couscous', 'orange_blossom'],
+          seq: [['minced_meat', 'onion', 'bzar', 'tomato_paste', 'eggs', 'parsley']] },
+        { t: 'rub', say: 'اعجني الحشوة مزبوط: حرّكي صبعك يمين وشمال على الطاسة', props: ['bowl'], at: [180, 340], n: 10 },
+        { t: 'drag', say: 'احشي كل بطاطاية: اسحبي الحشوة لكل وحدة فيهم', props: ['spuds'],
+          items: [{ k: 'filling', uses: 3 }], seq: [[{ i: 'filling', t: 's1' }, { i: 'filling', t: 's2' }, { i: 'filling', t: 's3' }]] },
+        { t: 'drag', say: 'غطّيها بالترتيب: الدقيق، بعدين بياض البيض، بعدين البقسماط', props: ['coat'],
+          items: [{ k: 'mb', uses: 3 }], seq: [[{ i: 'mb', t: 'c1' }], [{ i: 'mb', t: 'c2' }], [{ i: 'mb', t: 'c3' }]] },
+        { t: 'heat', mode: 'fry', say: 'اقليها لين تتحمر بس، وطلّعيها قبل ما تتحرق', props: ['stove', 'pan'], btn: 'طلّعيها', zone: [0.48, 0.66], dur: 5.5 },
+        { t: 'heat', mode: 'oven', say: 'كمّليها في الفرن لين تنضج، وطلّعيها في وقتها', props: ['oven'], btn: 'طلّعيها', zone: [0.55, 0.73], dur: 5.5 }
+      ] }
+  ];
+  var KPROP = { board: 'pBoard', onion: 'pOnion', slices: 'pSlices', stove: 'pStove', pot: 'pPot', spoon: 'pSpoon', gasaa: 'pGasaa',
+    bowl: 'pBowl', water: 'pWater', spuds: 'pSpuds', coat: 'pCoat', pan: 'pPan', oven: 'pOven', plate: 'pPlate', ladle: 'pLadle' };
+  var KCOL = { oil: '#f2c94c', onion_cut: '#efd59a', green_pepper: '#e3d98a', tomato_paste: '#c8402a', red_pepper: '#b8321f', bzar: '#a8301c', water: '#d9563a',
+    minced_meat: '#b5502e', onion: '#ecc3e3', eggs: '#ffe27a', parsley: '#5aa83c', salt: '#ffffff', potato_cut: '#f3d9a0', meat: '#9c3d22' };
+  var KGOOD = ['زينة!', 'براڤو عليك!', 'يا سلام عليك!', 'تمام هكي!', 'شاطرة!', 'يعطيك الصحة!'];
+  var NS = 'http://www.w3.org/2000/svg';
+  var K = null;
+
+  function kBest(){ try{ return JSON.parse(lsGet('lkc-kitchen', '{}')) || {}; }catch(e){ return {}; } }
+  function kOpen(d){ return (getStages()[d.need] || 0) >= PASS; }
+  function kLabel(k){ return KCUST[k] || ING[k] || { t: k, e: '🍽️' }; }
+  function sv(tag, attrs, parent){ var n = document.createElementNS(NS, tag); for(var a in attrs) n.setAttribute(a, attrs[a]); if(parent) parent.appendChild(n); return n; }
+  function kSnd(f, d, type, v, s){ if(SOUND){ try{ tone(f, 0, d, type || 'sine', v || 0.12, s); }catch(e){} } }
+  function lerpC(a, b, t){
+    t = Math.max(0, Math.min(1, t));
+    var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    var r = Math.round(((pa >> 16) & 255) + (((pb >> 16) & 255) - ((pa >> 16) & 255)) * t);
+    var g = Math.round(((pa >> 8) & 255) + (((pb >> 8) & 255) - ((pa >> 8) & 255)) * t);
+    var bl = Math.round((pa & 255) + ((pb & 255) - (pa & 255)) * t);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
+  }
+  function lerp3(a, b, c, t){ return t < 0.6 ? lerpC(a, b, t / 0.6) : lerpC(b, c, (t - 0.6) / 0.4); }
+  function svgPt(e){ var s = $('kSvg'), p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var m = s.getScreenCTM(); return m ? p.matrixTransform(m.inverse()) : { x: 0, y: 0 }; }
+  function fmtT(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+
+  function renderKitchenCards(){
+    var box = $('kCards'); if(!box) return;
+    box.innerHTML = '';
+    var best = kBest();
+    KDISH.forEach(function(d){
+      var open = kOpen(d);
+      var b = el('button', 'kdish' + (open ? '' : ' locked')); b.type = 'button';
+      if(open && best[d.id] == null) b.appendChild(el('span', 'ktag', 'جديد'));
+      b.appendChild(el('span', 'kd-ic', open ? d.e : '🔒'));
+      b.appendChild(el('span', 'kd-n', d.n));
+      if(open){
+        var sn = kStars(best[d.id] || 0), st = el('span', 'stars');
+        for(var k = 0; k < 3; k++) st.appendChild(el('span', k < sn ? null : 'off', '★'));
+        b.appendChild(st);
+        b.appendChild(el('span', 'kd-s', d.steps.length + ' خطوات بإيديك'));
+      } else {
+        b.appendChild(el('span', 'kd-s', 'تتفتح لما تجيبي ' + Math.round(PASS * 100) + '% في «' + STAGES[d.need].n + '»'));
+      }
+      b.addEventListener('click', function(){
+        if(!open){ sfx('nope'); b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); return; }
+        kStart(d);
+      });
+      box.appendChild(b);
+    });
+  }
+  function kStars(p){ return p >= 0.95 ? 3 : (p >= 0.8 ? 2 : (p >= PASS ? 1 : 0)); }
+
+  /* ---------- بداية الطبخة ---------- */
+  function kStart(d){
+    kStop();
+    preloadVoices();
+    K = { d: d, i: 0, sc: [], pts: 0, t0: 0, off: [], hold: null, raf: 0 };
+    track('kitchen-' + d.id);
+    kReset();
+    $('kName').textContent = d.n;
+    $('kPts').textContent = '0';
+    $('kTime').textContent = '0:00';
+    var dots = $('kDots'); dots.innerHTML = '';
+    d.steps.forEach(function(){ dots.appendChild(el('i')); });
+    $('kiE').textContent = d.e; $('kiN').textContent = d.n;
+    $('kiD').textContent = d.steps.length + ' خطوات تعمليهم بإيديك. اتبعي كلام الطبّاخة، وكل ما كنتي أدق وأسرع خذيتي نقاط أكثر.';
+    kShowProps(d.steps[0].props);
+    kSetSay(1, 'جاهزة؟ نطبخوا ' + d.n + ' مع بعض');
+    $('kTray').innerHTML = ''; $('kAct').hidden = true; $('kMeter').hidden = true; $('kRing').hidden = true;
+    $('kDone').hidden = true; $('kIntro').hidden = false;
+    kMouth('smile');
+    showScreen('kitchen');
+  }
+  function kGo(){
+    $('kIntro').hidden = true;
+    K.t0 = Date.now();
+    K.tick = setInterval(function(){ $('kTime').textContent = fmtT((Date.now() - K.t0) / 1000); }, 500);
+    kRun();
+  }
+  function kStop(){
+    if(!K) return;
+    clearInterval(K.tick); cancelAnimationFrame(K.raf); clearTimeout(K.to);
+    kOff();
+    var g = document.querySelector('.kghost'); if(g && g.parentNode) g.parentNode.removeChild(g);
+    K = null;
+  }
+  function kOff(){ if(K){ K.off.forEach(function(f){ try{ f(); }catch(e){} }); K.off = []; cancelAnimationFrame(K.raf); } }
+  function kOn(node, ev, fn){ node.addEventListener(ev, fn); K.off.push(function(){ node.removeEventListener(ev, fn); }); }
+
+  function kReset(){
+    $('potIn').setAttribute('fill', '#2a5db8');
+    $('potShine').setAttribute('opacity', '0');
+    $('potBits').innerHTML = ''; $('kaskas').setAttribute('opacity', '0'); $('steam').setAttribute('opacity', '0');
+    $('onCuts').innerHTML = ''; $('onWhole').style.display = ''; $('onSlices').style.display = 'none';
+    $('bowlIn').innerHTML = ''; $('waterIn').innerHTML = ''; $('gasaaGrains').innerHTML = '';
+    [].forEach.call(document.querySelectorAll('#pSpuds .fill'), function(n){ n.setAttribute('opacity', '0'); });
+    [].forEach.call(document.querySelectorAll('#pCoat .got'), function(n){ n.innerHTML = ''; });
+    [].forEach.call(document.querySelectorAll('#pSlices .cutl'), function(n){ n.setAttribute('y2', '-22'); });
+    [].forEach.call(document.querySelectorAll('#panIn .fr'), function(n){ n.setAttribute('fill', '#f3dfa1'); });
+    [].forEach.call(document.querySelectorAll('#ovenIn .fr'), function(n){ n.setAttribute('fill', '#e9c17a'); });
+    $('ovenWin').setAttribute('opacity', '.25');
+    ['plateGhee', 'plateMeat', 'plateSauce', 'plateOnion'].forEach(function(id){ $(id).setAttribute('opacity', '0'); });
+    $('pKnife').setAttribute('transform', 'translate(-55,-74)'); $('ladleIn').setAttribute('transform', ''); $('stream').setAttribute('opacity', '0');
+  }
+  function kShowProps(list){
+    Object.keys(KPROP).forEach(function(k){ $(KPROP[k]).classList.toggle('on', list.indexOf(k) >= 0); });
+  }
+  function kSetSay(n, txt, cls){
+    var b = $('kBub'); b.className = 'kbub' + (cls ? ' ' + cls : '');
+    $('kSayN').textContent = n; $('kSay').textContent = txt;
+    b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  }
+  function kMouth(m){ $('kMouth').setAttribute('class', m); }
+  function kRing(p){
+    var r = $('kRing'); r.hidden = false;
+    $('kRingF').style.strokeDashoffset = String(113.1 * (1 - Math.max(0, Math.min(1, p))));
+    $('kRingT').textContent = Math.round(Math.min(1, p) * 100) + '%';
+  }
+  function kPop(x, y, txt, col){
+    var t = sv('text', { x: x, y: y, 'text-anchor': 'middle', 'class': 'kpop', fill: col || '#2a7a4c' }, $('kFx'));
+    t.textContent = txt;
+    setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 1000);
+  }
+  function kSparkle(x, y, col){
+    for(var i = 0; i < 7; i++){
+      var a = i / 7 * Math.PI * 2, c = sv('circle', { cx: x, cy: y, r: 3.2, fill: col || '#fff' }, $('kFx'));
+      c.style.transition = 'transform .5s ease-out, opacity .5s';
+      (function(c, a){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.style.transform = 'translate(' + Math.cos(a) * 26 + 'px,' + Math.sin(a) * 18 + 'px)'; c.style.opacity = '0'; }); }); setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); }, 600); })(c, a);
+    }
+  }
+  function kBad(txt){
+    kMouth('oh'); sfx('nope'); buzz(60);
+    kSetSay(K.i + 1, txt, 'bad');
+    clearTimeout(K.sayTo);
+    K.sayTo = setTimeout(function(){ if(K){ kMouth('smile'); kSetSay(K.i + 1, K.d.steps[K.i].say); } }, 1800);
+  }
+  function kNice(txt){
+    kMouth('happy'); var c = $('kCook'); c.classList.remove('jump'); void c.getBoundingClientRect(); c.classList.add('jump');
+    kSetSay(K.i + 1, txt, 'good');
+  }
+
+  /* ---------- تشغيل خطوة ---------- */
+  function kRun(){
+    kOff();
+    var st = K.d.steps[K.i];
+    var dots = $('kDots').children;
+    for(var j = 0; j < dots.length; j++) dots[j].className = j < K.i ? (K.sc[j] >= 0.9 ? 'ok' : 'mid') : (j === K.i ? 'cur' : '');
+    $('kStep').textContent = 'خطوة ' + (K.i + 1) + ' من ' + K.d.steps.length;
+    kShowProps(st.props);
+    kMouth('smile');
+    kSetSay(K.i + 1, st.say);
+    $('kTray').innerHTML = ''; $('kAct').hidden = true; $('kMeter').hidden = true; $('kRing').hidden = true;
+    K.st0 = Date.now(); K.miss = 0;
+    ({ chop: kChop, stir: kStir, rub: kRub, drag: kDrag, hold: kHold, heat: kHeat })[st.t](st);
+  }
+  function kStepDone(score, x, y, txt){
+    kOff();
+    $('kAct').hidden = true;
+    score = Math.max(0, Math.min(1, score));
+    K.sc[K.i] = score;
+    var p = Math.round(score * K.d.pts);
+    K.pts += p; $('kPts').textContent = K.pts;
+    kPop(x || 180, y || 260, '+' + p);
+    sfx(score >= 0.9 ? 'correct' : 'partial'); buzz(25);
+    kNice(txt || KGOOD[Math.floor(Math.random() * KGOOD.length)]);
+    K.to = setTimeout(function(){
+      if(!K) return;
+      K.i++;
+      if(K.i >= K.d.steps.length) kFinish(); else kRun();
+    }, 1150);
+  }
+  function kTimeScore(limit){ var s = (Date.now() - K.st0) / 1000; return s <= limit ? 1 : (s <= limit * 1.8 ? 0.85 : 0.7); }
+
+  /* ---------- تقطيع (سحب) ---------- */
+  function kChop(st){
+    var wrap = $('kWrap'), cnt = 0, path = null, line = null, C = { x: 180, y: 334 };
+    kRing(0);
+    kOn(wrap, 'pointerdown', function(e){
+      path = [svgPt(e)];
+      try{ wrap.setPointerCapture(e.pointerId); }catch(x){}
+      line = sv('polyline', { fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.9' }, $('kTrail'));
+    });
+    kOn(wrap, 'pointermove', function(e){
+      if(!path) return;
+      var p = svgPt(e); path.push(p);
+      line.setAttribute('points', path.map(function(q){ return q.x.toFixed(1) + ',' + q.y.toFixed(1); }).join(' '));
+    });
+    kOn(wrap, 'pointerup', function(){
+      if(!path) return;
+      var len = 0, md = 1e9;
+      for(var i = 0; i < path.length; i++){
+        if(i) len += Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y);
+        md = Math.min(md, Math.hypot(path[i].x - C.x, path[i].y - C.y));
+      }
+      var ln = line; line.style.transition = 'opacity .35s'; line.style.opacity = '0';
+      setTimeout(function(){ if(ln.parentNode) ln.parentNode.removeChild(ln); }, 400);
+      var a = path[0], b = path[path.length - 1]; path = null;
+      if(len > 55 && md < 46){
+        cnt++;
+        var dx = b.x - a.x, dy = b.y - a.y, k = 80 / (Math.hypot(dx, dy) || 1);
+        sv('line', { x1: -dx * k, y1: -dy * k + (cnt - 2.5) * 4, x2: dx * k, y2: dy * k + (cnt - 2.5) * 4, stroke: '#4a1846', 'stroke-width': 2.4, opacity: '.8' }, $('onCuts'));
+        kSnd(150, 0.07, 'square', 0.14, 90); buzz(15);
+        kRing(cnt / st.n);
+        if(cnt >= st.n){
+          $('onWhole').style.display = 'none'; $('onSlices').style.display = '';
+          kSparkle(C.x, C.y, '#ecc3e3');
+          kStepDone(kTimeScore(st.n * 2.5 + 4), C.x, C.y - 30);
+        }
+      } else if(len > 25){
+        kBad(md >= 46 ? 'اسحبي صبعك على البصلة نفسها' : 'اسحبي أطول شوية، من جنب لجنب');
+      }
+    });
+  }
+
+  /* ---------- تحريك دائري ---------- */
+  function kStir(st){
+    var wrap = $('kWrap'), C = { x: 250, y: 286 }, last = null, acc = 0, need = st.turns * Math.PI * 2, down = false, snd = 0;
+    var spoon = $('pSpoon'), done = false;
+    kRing(0);
+    $('potIn').setAttribute('fill', st.from);
+    function at(e){
+      var p = svgPt(e), d = Math.hypot(p.x - C.x, p.y - C.y);
+      var cx = Math.max(C.x - 58, Math.min(C.x + 58, p.x)), cy = Math.max(C.y - 18, Math.min(C.y + 14, p.y));
+      spoon.setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')');
+      if(d < 8 || d > 120){ last = null; return; }
+      var ang = Math.atan2((p.y - C.y) * 2.6, p.x - C.x);
+      if(last != null){
+        var da = ang - last; while(da > Math.PI) da -= 2 * Math.PI; while(da < -Math.PI) da += 2 * Math.PI;
+        acc += Math.min(0.7, Math.abs(da));
+        if(acc - snd > Math.PI / 2){ snd = acc; kSnd(520 + Math.random() * 120, 0.05, 'triangle', 0.06); }
+      }
+      last = ang;
+      var t = acc / need;
+      $('potIn').setAttribute('fill', lerpC(st.from, st.to, t));
+      kRing(t);
+      if(t >= 1 && !done){ done = true; down = false; spoon.setAttribute('transform', 'translate(250,290)'); kStepDone(kTimeScore(9), C.x, C.y - 50, 'ريحتها طلعت! زينة'); }
+    }
+    kOn(wrap, 'pointerdown', function(e){ down = true; last = null; try{ wrap.setPointerCapture(e.pointerId); }catch(x){} at(e); });
+    kOn(wrap, 'pointermove', function(e){ if(down) at(e); });
+    kOn(wrap, 'pointerup', function(){ down = false; last = null; });
+  }
+
+  /* ---------- فرك / عجن ---------- */
+  function kRub(st){
+    var wrap = $('kWrap'), C = { x: st.at[0], y: st.at[1] }, down = false, lx = null, dir = 0, run = 0, rev = 0, done = false;
+    var inner = st.props[0] === 'gasaa' ? $('gasaaIn') : $('bowlIn');
+    kRing(0);
+    kOn(wrap, 'pointerdown', function(e){ down = true; lx = null; try{ wrap.setPointerCapture(e.pointerId); }catch(x){} });
+    kOn(wrap, 'pointerup', function(){ down = false; inner.setAttribute('transform', ''); });
+    kOn(wrap, 'pointermove', function(e){
+      if(!down || done) return;
+      var p = svgPt(e);
+      if(Math.abs(p.x - C.x) > 125 || Math.abs(p.y - C.y) > 75){ lx = null; return; }
+      if(lx == null){ lx = p.x; return; }
+      var dx = p.x - lx; lx = p.x;
+      inner.setAttribute('transform', 'translate(' + Math.max(-4, Math.min(4, dx)).toFixed(1) + ',0)');
+      var s = dx > 0 ? 1 : (dx < 0 ? -1 : 0);
+      if(!s) return;
+      if(s === dir){ run += Math.abs(dx); }
+      else { if(run > 16){ rev++; kRing(rev / st.n); kSnd(300 + rev * 18, 0.05, 'sine', 0.07); kGrains(C, inner === $('bowlIn')); } dir = s; run = Math.abs(dx); }
+      if(st.props[0] === 'bowl') kMix(rev / st.n);
+      if(rev >= st.n){ done = true; down = false; inner.setAttribute('transform', ''); kStepDone(kTimeScore(9), C.x, C.y - 40, st.props[0] === 'bowl' ? 'الحشوة تعجّنت مزبوط!' : 'الكسكسي حلو وخفيف!'); }
+    });
+  }
+  function kGrains(C, bowl){
+    var g = $('kFx');
+    for(var i = 0; i < 4; i++){
+      var c = sv('circle', { cx: C.x + (Math.random() - 0.5) * 140, cy: C.y - 6 + (Math.random() - 0.5) * 30, r: 2.4, fill: bowl ? '#b5502e' : '#f6d266' }, g);
+      c.style.transition = 'transform .45s ease-out, opacity .45s';
+      (function(c){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.style.transform = 'translateY(-14px)'; c.style.opacity = '0'; }); }); setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); }, 500); })(c);
+    }
+  }
+  function kMix(t){
+    [].forEach.call($('bowlIn').querySelectorAll('.bit'), function(b){
+      var o = b.getAttribute('data-c');
+      b.setAttribute('fill', lerpC(o, '#a8472a', Math.min(1, t * 1.1)));
+    });
+  }
+
+  /* ---------- سحب وإفلات ---------- */
+  function kNorm(st){
+    return st.seq.map(function(g){ return g.map(function(x){ return typeof x === 'string' ? { i: x, t: st.target } : x; }); });
+  }
+  function kDrag(st){
+    var groups = kNorm(st), gi = 0, rem = groups[0].slice(), tray = $('kTray');
+    var all = {}; groups.forEach(function(g){ g.forEach(function(x){ all[x.i] = true; }); });
+    var items = st.items.map(function(x){ return typeof x === 'string' ? { k: x, uses: 1 } : x; });
+    items = items.length > 1 ? shuffle(items) : items;
+    items.forEach(function(it){
+      var L = kLabel(it.k);
+      var c = el('button', 'kchip'); c.type = 'button';
+      c.appendChild(el('span', 'ce', L.e)); c.appendChild(el('span', null, L.t));
+      var cn = null; if(it.uses > 1){ cn = el('span', 'cn', String(it.uses)); c.appendChild(cn); }
+      c._it = it; c._cn = cn;
+      tray.appendChild(c);
+      kDragChip(c, function(t){ return drop(c, t); });
+    });
+    function targets(){ return [].slice.call(document.querySelectorAll('#kSvg .prop.on [data-target], #kSvg .prop.on[data-target]')); }
+    function drop(chip, tEl){
+      var key = chip._it.k;
+      if(!tEl){
+        var tg = targets();
+        var only = rem.filter(function(x){ return x.i === key; });
+        if(tg.length === 1 || (only.length && groups.length === 1 && false)) tEl = tg[0];
+        if(!tEl) return false;
+      }
+      var tid = tEl.getAttribute('data-target');
+      var hit = -1;
+      for(var i = 0; i < rem.length; i++){ if(rem[i].i === key && rem[i].t === tid){ hit = i; break; } }
+      if(hit < 0){
+        K.miss++;
+        var later = groups.slice(gi + 1).some(function(g){ return g.some(function(x){ return x.i === key; }); });
+        var here = rem.some(function(x){ return x.i === key; });
+        kBad(!all[key] ? '«' + kLabel(key).t + '» مش من هالطبخة!' : (later ? 'مش توا، الترتيب مهم' : (here ? 'مش هنا، حطيها في مكانها' : 'خلاص حطيتيها')));
+        chip.classList.remove('shake'); void chip.offsetWidth; chip.classList.add('shake');
+        return false;
+      }
+      rem.splice(hit, 1);
+      chip._it.uses--;
+      if(chip._cn) chip._cn.textContent = String(chip._it.uses);
+      if(chip._it.uses <= 0) chip.classList.add('used');
+      kEffect(key, tid, tEl);
+      kSnd(660, 0.12, 'triangle', 0.12); kSnd(880, 0.1, 'sine', 0.05);
+      if(!rem.length){
+        gi++;
+        if(gi >= groups.length){
+          var cen = kCenter(tEl);
+          kStepDone(Math.max(0.3, 1 - 0.2 * K.miss) * kTimeScore(items.length * 3 + 6), cen.x, cen.y - 50);
+        } else rem = groups[gi].slice();
+      }
+      return true;
+    }
+  }
+  function kCenter(tEl){
+    var r = tEl.getBoundingClientRect(), s = $('kSvg'), m = s.getScreenCTM(), p = s.createSVGPoint();
+    p.x = r.left + r.width / 2; p.y = r.top + r.height / 2;
+    return m ? p.matrixTransform(m.inverse()) : { x: 180, y: 300 };
+  }
+  function kDragChip(chip, onDrop){
+    var ghost = null, sx = 0, sy = 0, moved = false, hot = null, pid = null;
+    function tgs(){ return [].slice.call(document.querySelectorAll('#kSvg .prop.on [data-target], #kSvg .prop.on[data-target]')); }
+    function over(x, y){
+      var best = null, bd = 1e9;
+      tgs().forEach(function(t){
+        var r = t.getBoundingClientRect(), pad = 14;
+        if(x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad){
+          var d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+          if(d < bd){ bd = d; best = t; }
+        }
+      });
+      return best;
+    }
+    function setHot(t){ if(hot === t) return; if(hot) hot.classList.remove('hot'); hot = t; if(hot) hot.classList.add('hot'); }
+    kOn(chip, 'pointerdown', function(e){
+      if(chip.classList.contains('used')) return;
+      e.preventDefault();
+      pid = e.pointerId; sx = e.clientX; sy = e.clientY; moved = false;
+      try{ chip.setPointerCapture(pid); }catch(x){}
+      ghost = chip.cloneNode(true); ghost.className = 'kchip kghost';
+      ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+      document.body.appendChild(ghost);
+      chip.classList.add('lift');
+      kSnd(440, 0.05, 'sine', 0.05);
+    });
+    kOn(chip, 'pointermove', function(e){
+      if(!ghost || e.pointerId !== pid) return;
+      if(Math.hypot(e.clientX - sx, e.clientY - sy) > 8) moved = true;
+      ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+      setHot(over(e.clientX, e.clientY));
+    });
+    function end(e){
+      if(!ghost || e.pointerId !== pid) return;
+      var t = moved ? over(e.clientX, e.clientY) : null;
+      setHot(null);
+      var g = ghost; ghost = null; pid = null;
+      chip.classList.remove('lift');
+      var ok = (moved && !t) ? false : onDrop(t);
+      if(ok){
+        var r = t ? t.getBoundingClientRect() : null;
+        g.style.transition = 'left .28s ease-in, top .28s ease-in, transform .28s, opacity .28s';
+        if(r){ g.style.left = (r.left + r.width / 2) + 'px'; g.style.top = (r.top + r.height / 2) + 'px'; }
+        g.style.transform = 'scale(.3)'; g.style.opacity = '0';
+        setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, 300);
+      } else {
+        var cr = chip.getBoundingClientRect();
+        g.style.transition = 'left .25s, top .25s, opacity .25s';
+        g.style.left = (cr.left + cr.width / 2) + 'px'; g.style.top = (cr.top + cr.height / 2 + 20) + 'px'; g.style.opacity = '0';
+        setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, 260);
+        if(moved && !t) kSnd(200, 0.08, 'sine', 0.05);
+      }
+    }
+    kOn(chip, 'pointerup', end);
+    kOn(chip, 'pointercancel', end);
+  }
+  function kBits(parent, n, rx, ry, cy, col, r){
+    for(var i = 0; i < n; i++){
+      var a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random());
+      var b = sv('ellipse', { cx: (Math.cos(a) * rx * d).toFixed(1), cy: (cy + Math.sin(a) * ry * d).toFixed(1), rx: r, ry: r * 0.7, fill: col, 'class': 'bit', 'data-c': col }, parent);
+      b.setAttribute('transform', 'rotate(' + Math.round(Math.random() * 180) + ' ' + b.getAttribute('cx') + ' ' + b.getAttribute('cy') + ')');
+    }
+  }
+  function kEffect(key, tid, tEl){
+    var cen = kCenter(tEl);
+    if(tid === 'pot'){
+      if(key === 'kaskas'){ $('kaskas').setAttribute('opacity', '1'); kSparkle(250, 240, '#fff'); return; }
+      if(KCOL[key] && ['salt', 'meat', 'onion_cut', 'green_pepper'].indexOf(key) < 0) $('potIn').setAttribute('fill', KCOL[key]);
+      if(key === 'onion_cut') kBits($('potBits'), 10, 48, 12, -26, '#f3e3b8', 6);
+      if(key === 'green_pepper') kBits($('potBits'), 6, 48, 12, -26, '#5aa83c', 6);
+      if(key === 'meat') kBits($('potBits'), 5, 40, 10, -26, '#8a3a1f', 10);
+      if(key === 'water'){ $('potShine').setAttribute('opacity', '.55'); $('potBits').setAttribute('opacity', '.7'); }
+      kSparkle(250, 286, key === 'salt' ? '#fff' : (KCOL[key] || '#fff'));
+      return;
+    }
+    if(tid === 'plate'){
+      if(key === 'ghee') $('plateGhee').setAttribute('opacity', '1');
+      if(key === 'meat') $('plateMeat').setAttribute('opacity', '1');
+      kSparkle(cen.x, cen.y - 20, key === 'orange_blossom' ? '#ffd1e8' : '#ffe680');
+      return;
+    }
+    if(tid === 'bowl'){ kBits($('bowlIn'), 7, 54, 9, -8, KCOL[key] || '#ccc', 6.5); kSparkle(180, 330, KCOL[key]); return; }
+    if(tid === 'waterbowl'){
+      if(key === 'potato_cut') kBits($('waterIn'), 8, 58, 12, -6, '#f3d9a0', 11);
+      kSparkle(180, 340, '#fff'); return;
+    }
+    if(/^s\d$/.test(tid)){ tEl.querySelector('.fill').setAttribute('opacity', '1'); kSparkle(cen.x, cen.y, '#ffd1a6'); return; }
+    if(/^c\d$/.test(tid)){
+      var cols = { c1: '#f6efe2', c2: '#ffe08a', c3: '#c98a3e' }, got = tEl.querySelector('.got');
+      got.innerHTML = '';
+      sv('ellipse', { cx: 0, cy: -4, rx: 22, ry: 12, fill: cols[tid], stroke: '#a8773a', 'stroke-width': 1.5 }, got);
+      kSparkle(cen.x, cen.y, '#fff');
+    }
+  }
+
+  /* ---------- ضغط مطوّل (تقطيع للنص / السقي) ---------- */
+  function kMeter(mode, zone){
+    var m = $('kMeter'); m.hidden = false; m.className = 'kmeter ' + mode;
+    $('kZone').style.left = (zone[0] * 100) + '%'; $('kZone').style.width = ((zone[1] - zone[0]) * 100) + '%';
+    kNeedle(0);
+  }
+  function kNeedle(v){ $('kNeedle').style.left = (Math.max(0, Math.min(1, v)) * 100) + '%'; }
+  function kZoneScore(v, z){ if(v >= z[0] && v <= z[1]) return 1; var d = v < z[0] ? z[0] - v : v - z[1]; return d <= 0.1 ? 0.6 : 0.3; }
+  function kHold(st){
+    var btn = $('kAct'), rep = 0, reps = st.reps || 1, scores = [], v = 0, holding = false, lt = 0, locked = false;
+    btn.hidden = false; btn.className = 'kbtn'; btn.textContent = st.btn;
+    kMeter(st.mode, st.zone);
+    function place(){
+      if(st.mode === 'cut'){
+        $('pKnife').setAttribute('transform', 'translate(' + ((rep - 1) * 52 - 3) + ',-74)');
+        [].forEach.call(document.querySelectorAll('#pSlices .sl'), function(s, i){ s.style.opacity = i === rep ? '1' : (i < rep ? '.75' : '.95'); });
+      }
+    }
+    function draw(){
+      kNeedle(v);
+      if(st.mode === 'cut'){
+        $('pKnife').setAttribute('transform', 'translate(' + ((rep - 1) * 52 - 3) + ',' + (-74 + 44 * v).toFixed(1) + ')');
+        var cl = document.querySelectorAll('#pSlices .cutl')[rep]; if(cl) cl.setAttribute('y2', (-22 + 44 * v).toFixed(1));
+      } else {
+        $('ladleIn').setAttribute('transform', 'rotate(' + (-v * 55).toFixed(1) + ')');
+        $('stream').setAttribute('opacity', holding ? '.95' : '0');
+        $('plateSauce').setAttribute('opacity', (Math.min(1, v) * 0.7).toFixed(2));
+        $('plateOnion').setAttribute('opacity', v > 0.3 ? '1' : '0');
+      }
+    }
+    function loop(ts){
+      if(!holding) return;
+      if(!lt) lt = ts;
+      v += (ts - lt) / 1000 / st.dur; lt = ts;
+      if(v >= 1){ v = 1; draw(); release(); return; }
+      draw();
+      K.raf = requestAnimationFrame(loop);
+    }
+    function press(e){
+      if(locked || holding) return;
+      if(e){ e.preventDefault(); try{ btn.setPointerCapture(e.pointerId); }catch(x){} }
+      holding = true; lt = 0; btn.classList.add('down');
+      if(st.mode === 'pour') kSnd(260, 0.3, 'sine', 0.04);
+      K.raf = requestAnimationFrame(loop);
+    }
+    function release(){
+      if(!holding) return;
+      holding = false; btn.classList.remove('down'); cancelAnimationFrame(K.raf);
+      draw();
+      var s = kZoneScore(v, st.zone); scores.push(s);
+      if(st.mode === 'cut') kSnd(180, 0.08, 'square', 0.12, 120);
+      var msg = s === 1 ? (st.mode === 'cut' ? 'مزبوط للنص!' : 'سقيتيه مزبوط!') : (v < st.zone[0] ? (st.mode === 'cut' ? 'قليل، لازم توصلي للنص' : 'قليل شوية، الكسكسي ناشف') : (st.mode === 'cut' ? 'زيادة! كادت تتقسم' : 'زيادة شوية، غرق'));
+      rep++;
+      if(rep >= reps){
+        locked = true;
+        var avg = scores.reduce(function(a, b){ return a + b; }, 0) / scores.length;
+        kStepDone(avg, 180, st.mode === 'cut' ? 280 : 300, msg);
+      } else {
+        if(s === 1){ kMouth('happy'); kSetSay(K.i + 1, msg + ' (' + rep + ' من ' + reps + ')', 'good'); kSnd(700, 0.1, 'triangle', 0.1); }
+        else kBad(msg);
+        locked = true;
+        K.to = setTimeout(function(){ if(!K) return; locked = false; v = 0; place(); kNeedle(0); kMouth('smile'); kSetSay(K.i + 1, st.say); }, 900);
+      }
+    }
+    kOn(btn, 'pointerdown', press);
+    kOn(btn, 'pointerup', release);
+    kOn(btn, 'pointercancel', release);
+    kOn(btn, 'contextmenu', function(e){ e.preventDefault(); });
+    place(); draw();
+  }
+
+  /* ---------- حرارة (بخار / قلي / فرن) ---------- */
+  function kHeat(st){
+    var btn = $('kAct'), v = 0, lt = 0, stopped = false;
+    btn.hidden = false; btn.className = 'kbtn green'; btn.textContent = st.btn;
+    kMeter(st.mode === 'steam' ? 'steam' : 'fry', st.zone);
+    var frs = st.mode === 'fry' ? document.querySelectorAll('#panIn .fr') : document.querySelectorAll('#ovenIn .fr');
+    function draw(){
+      kNeedle(v);
+      if(st.mode === 'steam'){ $('steam').setAttribute('opacity', Math.min(1, v * 1.25).toFixed(2)); }
+      else {
+        var c = st.mode === 'fry' ? lerp3('#f3dfa1', '#d9922f', '#3e220c', v) : lerp3('#e9c17a', '#c8792c', '#3a1d0a', v);
+        [].forEach.call(frs, function(f){ f.setAttribute('fill', c); });
+        if(st.mode === 'oven'){ $('ovenWin').setAttribute('opacity', (0.25 + v * 0.55).toFixed(2)); $('ovenT').textContent = Math.round(120 + v * 100) + '°'; }
+      }
+    }
+    function loop(ts){
+      if(stopped) return;
+      if(!lt) lt = ts;
+      v += (ts - lt) / 1000 / st.dur; lt = ts;
+      if(v >= 1){ v = 1; draw(); take(true); return; }
+      draw();
+      K.raf = requestAnimationFrame(loop);
+    }
+    function take(auto){
+      if(stopped) return; stopped = true; cancelAnimationFrame(K.raf);
+      var s = auto ? 0.2 : kZoneScore(v, st.zone);
+      var early = v < st.zone[0];
+      var msg = s === 1 ? (st.mode === 'steam' ? 'تبخّر مزبوط!' : 'ذهبية ومقرمشة!') : (auto ? (st.mode === 'steam' ? 'نشف من البخار!' : 'اتحرقت شوية!') : (early ? (st.mode === 'steam' ? 'بدري شوية، ما تبخّرش كويس' : 'بدري شوية، مازالت بيضا') : 'تأخرتي شوية'));
+      if(s < 1){ kMouth('oh'); sfx('nope'); }
+      kStepDone(s, st.mode === 'steam' ? 250 : 180, 250, msg);
+    }
+    if(st.mode === 'steam') $('kaskas').setAttribute('opacity', '1');
+    draw();
+    kOn(btn, 'click', function(){ if(v > 0.02) take(false); });
+    K.to = setTimeout(function(){ if(!K) return; kSnd(200, 0.4, 'sawtooth', 0.03, 260); K.raf = requestAnimationFrame(loop); }, 700);
+  }
+
+  /* ---------- النهاية ---------- */
+  function kFinish(){
+    clearInterval(K.tick);
+    var d = K.d, n = d.steps.length;
+    var dots = $('kDots').children; for(var j = 0; j < dots.length; j++) dots[j].className = K.sc[j] >= 0.9 ? 'ok' : 'mid';
+    var sum = K.sc.reduce(function(a, b){ return a + b; }, 0), pct = sum / n;
+    var secs = (Date.now() - K.t0) / 1000;
+    var stars = kStars(pct);
+    var gain = K.pts, box = $('kdXp'); box.innerHTML = '';
+    xpRow(box, 'خطوات الطبخ', '+' + K.pts);
+    if(secs <= d.par && pct >= PASS){ xpRow(box, '⚡ طبختيها بسرعة (' + fmtT(secs) + ')', '+30', 'bonus'); gain += 30; }
+    var best = kBest();
+    if(best[d.id] == null && pct >= PASS){ xpRow(box, '🎉 أول مرة تطبخيها', '+50', 'bonus'); gain += 50; }
+    if(!(best[d.id] >= pct)){ best[d.id] = Math.round(pct * 100) / 100; lsSet('lkc-kitchen', JSON.stringify(best)); }
+    var before = getTotal(), after = before + gain;
+    lsSet('lkc-total', after);
+    var rp = rankProgress(after);
+    xpRow(box, 'مجموعك', String(after));
+    box.appendChild(el('span', 'rank-next', rp.next ? ('لقبك: «' + RANKS[rp.i].n + '»، باقيلك ' + rp.left + ' نقطة لـ«' + rp.next.n + '»') : ('لقبك: «' + RANKS[rp.i].n + '»، أعلى لقب في اللعبة!')));
+    var up = rankIndex(after) > rankIndex(before), u = $('kdUp');
+    u.hidden = !up; u.innerHTML = '';
+    if(up){ u.appendChild(el('span', null, 'لقب جديد!')); u.appendChild(el('div', 'medal', RANKS[rp.i].e)); u.appendChild(el('b', null, RANKS[rp.i].n)); }
+    $('kdE').textContent = stars >= 2 ? '🏆' : d.e;
+    $('kdT').textContent = stars === 3 ? 'طبّاخة محترفة!' : (stars === 2 ? 'بالصحة والعافية!' : (stars === 1 ? 'مش خايبة، تقدري أحسن' : 'نعاودوها؟'));
+    var sEl = $('kdStars'); sEl.innerHTML = '';
+    for(var k = 0; k < 3; k++) sEl.appendChild(el('span', k < stars ? null : 'off', '★'));
+    $('kdPts').textContent = '0'; countUp($('kdPts'), gain);
+    var r = REC.filter(function(x){ return x.id === d.id; })[0];
+    $('kdRec').href = r ? recipeUrl(r) : (CFG.siteUrl || '#');
+    kShowProps(d.id === 'couscous_onion' ? ['plate'] : ['oven']);
+    $('kDone').hidden = false;
+    track('kitchen-done-' + d.id + '-' + stars);
+    if(stars >= 2 || up){ confetti(); sfx(stars === 3 || up ? 'trophy' : 'win'); lastPraise = Math.floor(Math.random() * 3); vTimer = setTimeout(function(){ playVoice(['praise']); }, 1300); }
+    else sfx(stars ? 'partial' : 'wrong');
+    kMouth(stars >= 1 ? 'happy' : 'oh');
+  }
+
+  $('kiGo').addEventListener('click', function(){ if(K) kGo(); });
+  $('kdAgain').addEventListener('click', function(){ if(K){ var d = K.d; kStart(d); } });
+  $('kdHome').addEventListener('click', function(){ goHome(); });
+  $('kQuit').addEventListener('click', function(){ goHome(); });
+
   /* ---------- Wiring ---------- */
-  function goHome(){ stopVoice(); stopTimer(); renderHome(); showScreen('home'); }
+  function goHome(){ stopVoice(); stopTimer(); kStop(); renderHome(); showScreen('home'); }
   $('startDaily').addEventListener('click', function(){ if(dailyDone()){ sfx('nope'); return; } startGame('daily'); });
   $('startFridge').addEventListener('click', function(){ startGame('fridge'); });
   $('startGuest').addEventListener('click', function(){ startGame('guest'); });

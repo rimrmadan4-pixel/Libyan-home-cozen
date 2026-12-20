@@ -1,9 +1,10 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet"><title>المطبخ الليبي البيتي</title><meta name="description" content="وصفات ليبية بيتية حقيقية: أطباق رئيسية ومقبلات وحلويات، بالمقادير والطريقة والفيديو.">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><base href="/"><link rel="canonical" id="canon" href="https://libyanhomecozen.vercel.app/"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet"><title>المطبخ الليبي البيتي</title><meta name="description" content="وصفات ليبية بيتية حقيقية: أطباق رئيسية ومقبلات وحلويات، بالمقادير والطريقة والفيديو.">
 <style>
 :root{--bg:#17120d;--bg2:#211b15;--bg3:#2d251c;--ink:#f1e6d3;--mut:#b7a58f;--gold:#e2bf6b;--gold2:#f6dc9b;--line:rgba(211,173,85,.32);--red:#b3342b;--grn:#2e7d4f;--sh:0 14px 30px -14px rgba(0,0,0,.7);--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 a{color:inherit}img{display:block;max-width:100%}
+.adslot{margin:22px auto 8px;text-align:center;max-width:100%;overflow:hidden}.adslot small{display:block;font-size:11px;color:var(--mut);margin-bottom:4px}.adslot iframe{border:0;display:block;margin:0 auto;max-width:100%;background:transparent}
 .flag{height:6px;background:linear-gradient(90deg,var(--grn) 33.3%,#0d0d0d 0 66.6%,var(--red) 0)}
 .zz{height:9px;background:conic-gradient(from 135deg at 50% 0,var(--gold) 90deg,transparent 0) 0 0/16px 9px;opacity:.55}
 .hero{position:relative;overflow:hidden;text-align:center;padding:calc(48px + env(safe-area-inset-top,0px)) 18px 40px;background:#120d08 center/cover}
@@ -111,7 +112,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <main><div class="tools"><div class="sw"><input id="q" type="search" placeholder="ابحث عن وصفة أو مكوّن…" aria-label="بحث" autocomplete="off"></div></div>
 <div id="sres" hidden></div>
 <div id="home"><div class="tiles" id="tiles"></div><div id="latest"></div>
-<section class="fridge" id="fridge"><h2>شن عندك في الثلاجة؟</h2><div class="fsub">اختر المكونات اللي عندك، ونقترحو عليك وصفات مناسبة</div><div class="fin"><input id="fi" type="search" placeholder="اكتب مكونا واضغط Enter (مثلا: بطاطس، دجاج، لحم)" autocomplete="off" aria-label="مكون"><div class="fsug" id="fsug" hidden></div></div><div class="sel" id="fsel"></div><div class="fsub">نوع الطبق</div><div class="chips" id="ftype"></div><div id="fres"></div></section></div>
+<section class="fridge" id="fridge"><h2>شن عندك في الثلاجة؟</h2><div class="fsub">اختر المكونات اللي عندك، ونقترحو عليك وصفات مناسبة</div><div class="fin"><input id="fi" type="search" placeholder="اكتب مكونا واضغط Enter (مثلا: بطاطس، دجاج، لحم)" autocomplete="off" aria-label="مكون"><div class="fsug" id="fsug" hidden></div></div><div class="sel" id="fsel"></div><div class="fsub">نوع الطبق</div><div class="chips" id="ftype"></div><div id="fres"></div></section><div class="adslot" data-ad="s"></div></div>
 <div id="view" hidden></div></main>
 <footer><div class="fb">المطبخ الليبي البيتي</div><b style="display:block;font-size:15px;color:var(--gold);margin-bottom:6px">موقع للحفاظ على تراثنا الليبي في الطبخ</b>جميع الوصفات من اجتهاد صاحبها وتجربته الشخصية في المطبخ · للاستخدام الشخصي فقط · بعض الصور منشورة بإذن أصحابها<br><a href="#about">من نحن</a> · <a href="#privacy">سياسة الخصوصية</a> · <a href="#contact">شاركنا</a></footer>
 <nav class="bnav" aria-label="التنقل"><a href="#" data-n="home"><i>⌂</i>الرئيسية</a><a href="#sections" data-n="sections"><i>▦</i>الأقسام</a><a href="#fridge" data-n="fridge"><i>❄</i>الثلاجة</a><a href="#measures" data-n="measures"><i>⚖</i>المقادير</a></nav>
@@ -134,7 +135,7 @@ function measures(){return `<img class="micon" src="${MICON}" alt=""><div class=
 <div class="mnote">الأوزان تقريبية، وتختلف قليلا بحسب الكوب والمكون وطريقة الكبس. والكوب هنا 250 مل.</div>`}
 const CONTACT={wa:"",mail:"cmltcm1hZGFuNEBnbWFpbC5jb20="};
 function about(){return `<p>المطبخ الليبي البيتي موقع لوصفات ليبية بيتية، يجمعها طاه بيتي من تجربته واجتهاده الشخصي في المطبخ.</p><p>كل وصفة مكتوبة بمقاديرها وطريقتها كما تطبخ في البيت، وفيها الأطباق الرئيسية والمقبلات والحلويات.</p><p>يمكنك اقتراح وصفة من صفحة <a href="#contact">شاركنا</a>، ويمكنك تقييم أي وصفة بالنجوم أسفلها.</p>`}
-function privacy(){return `<p>آخر تحديث: 17 ديسمبر 2026</p><ul><li>هذا الموقع لا يطلب تسجيلا، ولا يطلب منك اسمك أو بريدك أو أي بيانات شخصية.</li><li><b>إحصاءات الزيارات:</b> نستعمل GoatCounter و Vercel Web Analytics لنعرف عدد الزيارات والصفحات الأكثر قراءة، ونوع الجهاز والمتصفح، والبلد، والموقع الذي جئت منه. الأداتان لا تستعملان ملفات تعريف الارتباط (الكوكيز)، ولا تحفظان اسمك أو عنوان جهازك، والأرقام تظهر لنا مجمّعة فقط.</li><li><b>الإعلانات:</b> قد يعرض الموقع إعلانات من Google AdSense. تستعمل Google وشركاؤها ملفات تعريف الارتباط لعرض الإعلانات، ومنها إعلانات مبنية على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. تستطيع إيقاف الإعلانات المخصصة من <a href="https://adssettings.google.com" target="_blank" rel="noopener">إعدادات الإعلانات في Google</a>، أو إيقاف إعلانات الشركات الأخرى من <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">aboutads.info</a>. ولمعرفة المزيد: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">كيف تستعمل Google بيانات المواقع التي تستخدم خدماتها</a>.</li><li><b>زوار أوروبا وبريطانيا:</b> تظهر لهم رسالة من Google تطلب موافقتهم على الكوكيز قبل الإعلانات المخصصة، ويمكنهم الرفض أو تغيير اختيارهم لاحقا.</li><li>تحمّل الصفحة الخطوط من خدمة Google Fonts، وهي جهة خارجية قد تستقبل عنوان جهازك عند التحميل.</li><li>الموقع مستضاف على منصة Vercel، وقد تحتفظ بسجلات تقنية عامة لتشغيل الموقع وحمايته.</li><li>تقييم النجوم واختيارك لرسالة «تثبيت التطبيق» يُحفظان في متصفحك على جهازك فقط، ولا يُرسلان إلى أحد. تستطيع مسحهما بمسح بيانات الموقع من متصفحك.</li><li>نموذج «أضف وصفة» لا يرسل شيئا من الموقع. الرسالة تجهّز على جهازك، ثم ترسلها أنت بنفسك عبر واتساب أو البريد، فيرى المستلم رقمك أو بريدك، ويخضع ذلك لسياسة تلك الخدمة.</li><li>الوصفات التي تُرسل إلينا قد تُنشر بعد مراجعتها، ولا نذكر اسمك إلا بموافقتك.</li><li>أزرار «وصفات أخرى (من خارج الموقع)» تفتح بحثا في Google أو YouTube بمكوناتك عند الضغط عليها فقط، وتخضع تلك المواقع لسياساتها.</li><li>الموقع ليس موجّها للأطفال دون 13 سنة، ولا نجمع بياناتهم عن قصد.</li><li>قد نحدّث هذه الصفحة، ويظهر تاريخ آخر تحديث في أعلاها.</li><li>لأي سؤال عن الخصوصية، راسلنا من صفحة <a href="#contact">شاركنا</a>.</li><li>الوصفات للاستخدام الشخصي، ولا يجوز نسخها أو بيعها.</li></ul>`}
+function privacy(){return `<p>آخر تحديث: 20 ديسمبر 2026</p><ul><li>هذا الموقع لا يطلب تسجيلا، ولا يطلب منك اسمك أو بريدك أو أي بيانات شخصية.</li><li><b>إحصاءات الزيارات:</b> نستعمل GoatCounter و Vercel Web Analytics لنعرف عدد الزيارات والصفحات الأكثر قراءة، ونوع الجهاز والمتصفح، والبلد، والموقع الذي جئت منه. الأداتان لا تستعملان ملفات تعريف الارتباط (الكوكيز)، ولا تحفظان اسمك أو عنوان جهازك، والأرقام تظهر لنا مجمّعة فقط.</li><li><b>الإعلانات:</b> قد يعرض الموقع إعلانات من Google AdSense. تستعمل Google وشركاؤها ملفات تعريف الارتباط لعرض الإعلانات، ومنها إعلانات مبنية على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. تستطيع إيقاف الإعلانات المخصصة من <a href="https://adssettings.google.com" target="_blank" rel="noopener">إعدادات الإعلانات في Google</a>، أو إيقاف إعلانات الشركات الأخرى من <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">aboutads.info</a>. ولمعرفة المزيد: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">كيف تستعمل Google بيانات المواقع التي تستخدم خدماتها</a>.</li><li><b>إعلانات Adsterra:</b> يعرض الموقع أيضا بانرات من شبكة Adsterra في آخر الوصفات والصفحات، داخل إطار منفصل. قد تستعمل Adsterra وشركاؤها ملفات تعريف الارتباط وبيانات تقنية مثل نوع الجهاز والمتصفح والبلد لعرض الإعلانات وقياسها. لمعرفة المزيد: <a href="https://adsterra.com/cookies/" target="_blank" rel="noopener">سياسة الكوكيز لدى Adsterra</a>.</li><li><b>زوار أوروبا وبريطانيا:</b> تظهر لهم رسالة من Google تطلب موافقتهم على الكوكيز قبل الإعلانات المخصصة، ويمكنهم الرفض أو تغيير اختيارهم لاحقا.</li><li>تحمّل الصفحة الخطوط من خدمة Google Fonts، وهي جهة خارجية قد تستقبل عنوان جهازك عند التحميل.</li><li>الموقع مستضاف على منصة Vercel، وقد تحتفظ بسجلات تقنية عامة لتشغيل الموقع وحمايته.</li><li>تقييم النجوم واختيارك لرسالة «تثبيت التطبيق» يُحفظان في متصفحك على جهازك فقط، ولا يُرسلان إلى أحد. تستطيع مسحهما بمسح بيانات الموقع من متصفحك.</li><li>نموذج «أضف وصفة» لا يرسل شيئا من الموقع. الرسالة تجهّز على جهازك، ثم ترسلها أنت بنفسك عبر واتساب أو البريد، فيرى المستلم رقمك أو بريدك، ويخضع ذلك لسياسة تلك الخدمة.</li><li>الوصفات التي تُرسل إلينا قد تُنشر بعد مراجعتها، ولا نذكر اسمك إلا بموافقتك.</li><li>أزرار «وصفات أخرى (من خارج الموقع)» تفتح بحثا في Google أو YouTube بمكوناتك عند الضغط عليها فقط، وتخضع تلك المواقع لسياساتها.</li><li>الموقع ليس موجّها للأطفال دون 13 سنة، ولا نجمع بياناتهم عن قصد.</li><li>قد نحدّث هذه الصفحة، ويظهر تاريخ آخر تحديث في أعلاها.</li><li>لأي سؤال عن الخصوصية، راسلنا من صفحة <a href="#contact">شاركنا</a>.</li><li>الوصفات للاستخدام الشخصي، ولا يجوز نسخها أو بيعها.</li></ul>`}
 function contact(){return `<p>اقترح وصفة جديدة. تجهّز الرسالة هنا، ثم ترسلها بنفسك.</p><div id="contactf"><h3 class="mh">📝 أضف وصفة</h3><div class="fm"><input id="rn" placeholder="اسم الوصفة"><textarea id="ri" placeholder="المقادير"></textarea><textarea id="rmth" placeholder="الطريقة"></textarea><input id="rs" placeholder="اسمك (اختياري)"></div><div id="ra"></div></div>`}
 function bindContact(){const g=id=>document.getElementById(id);
  const act=(boxId,msgFn,subj)=>{const box=g(boxId),msg=msgFn();let h="";
@@ -227,7 +228,7 @@ ${VID[r.id]?`<a class="vbtn" href="#vid" data-go="vid">▶ شاهد فيديو �
 <div class="tabs" role="tablist"><button type="button" class="on" data-p="p-ing">المكونات</button>${r.fil?`<button type="button" data-p="p-fil">الحشوة</button>`:""}<button type="button" data-p="p-met">الطريقة</button></div>
 <section class="pane ings" id="p-ing">${ing}</section>${r.fil?`<section class="pane ings" id="p-fil" hidden>${fil}</section>`:""}<section class="pane meth" id="p-met" hidden>${m}</section>
 ${VID[r.id]?`<div class="vid" id="vid"><div class="pane"><h4>فيديو الوصفة</h4></div><video controls preload="none" playsinline poster="${IMG[r.id]||""}" src="${VID[r.id]}"></video></div>`:""}
-<div class="rate"><h4>تقييمك لهذه الوصفة</h4><div id="stars"></div><div class="hint">اضغط على النجوم. يُحفظ تقييمك على جهازك فقط.</div></div><div style="height:18px"></div></article>
+<div class="rate"><h4>تقييمك لهذه الوصفة</h4><div id="stars"></div><div class="hint">اضغط على النجوم. يُحفظ تقييمك على جهازك فقط.</div></div><div style="height:18px"></div></article>${AD("b")}
 ${sim.length?`<h3 class="grp more">وصفات من نفس القسم</h3>`+grid(sim):""}
 <div class="navl"><a class="back" href="${bk}">→ ${esc(r.sub||r.cat)}</a><a class="back" href="#">→ الرئيسية</a></div>`}
 function bindPage(){const v=$("view");v.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{v.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));v.querySelectorAll(".pane[id^=p-]").forEach(p=>p.hidden=p.id!==b.dataset.p);const t=v.querySelector(".tabs");if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})});
@@ -239,13 +240,13 @@ function catPage(c,sk){const l=VIS.filter(x=>x.cat===c.n);let body;
   body=`<div class="chips"><a class="chip${sk?"":" on"}" href="#cat-app">الكل (${l.length})</a>${subs.map(k=>`<a class="chip${sk===k?" on":""}" href="#cat-app-${k}">${SUBK[k]} (${l.filter(x=>x.sub===SUBK[k]).length})</a>`).join("")}</div>`
   +(sk?grid(l.filter(x=>x.sub===SUBK[sk])):subs.map(k=>`<h3 class="grp">${SUBK[k]}</h3>`+grid(l.filter(x=>x.sub===SUBK[k]))).join("")+(rest.length?`<h3 class="grp">أخرى</h3>`+grid(rest):""))}
  else body=grid(l);
- return `<a class="back" href="#">→ الرئيسية</a><h2 class="sech">${c.n}${sk?" · "+SUBK[sk]:""}</h2><div class="rcount">${lab(sk?l.filter(x=>x.sub===SUBK[sk]).length:l.length)}</div>`+body}
-function sections(){return `<a class="back" href="#">→ الرئيسية</a><h2 class="sech">الأقسام</h2>`+CATS.map(c=>{const l=VIS.filter(x=>x.cat===c.n);return `<h3 class="grp"><a href="#cat-${c.k}" style="text-decoration:none">${c.n} (${l.length})</a></h3>`+grid(l)}).join("")}
+ return `<a class="back" href="#">→ الرئيسية</a><h2 class="sech">${c.n}${sk?" · "+SUBK[sk]:""}</h2><div class="rcount">${lab(sk?l.filter(x=>x.sub===SUBK[sk]).length:l.length)}</div>`+body+AD("s")}
+function sections(){return `<a class="back" href="#">→ الرئيسية</a><h2 class="sech">الأقسام</h2>`+CATS.map(c=>{const l=VIS.filter(x=>x.cat===c.n);return `<h3 class="grp"><a href="#cat-${c.k}" style="text-decoration:none">${c.n} (${l.length})</a></h3>`+grid(l)}).join("")+AD("s")}
 /* router */
 let cur="";
 const NOPH=new Set([5,13,18,19,21,22,23,25,34,36,38,50]);
-const isHome=()=>{const h=location.hash;return !h||h==="#"||h==="#top"||h==="#fridge"};
-function route(){const h=location.hash,v=$("view");
+const isHome=()=>{const h=KEY();return !h||h==="#"||h==="#top"||h==="#fridge"};
+function route(){const h=KEY(),v=$("view");
  if(q.value){q.value="";$("sres").hidden=true}
  const mr=h.match(/^#recipe-(\d+)$/),mc=h.match(/^#cat-(main|app|sweet)(?:-(pastry|tajine|fried|other))?$/),ms=h.match(/^#sub-(pastry|tajine|fried|other)$/);
  const P={"#measures":["المقادير والموازين",measures],"#about":["من نحن",about],"#privacy":["سياسة الخصوصية",privacy],"#contact":["شاركنا",contact]};
@@ -261,12 +262,48 @@ function route(){const h=location.hash,v=$("view");
  else window.scrollTo(0,0);
  if(r){bindPage();bindRate(r)}if(h==="#contact")bindContact();
  document.title=(title?title+" · ":"")+"المطبخ الليبي البيتي";
+ $("canon").href=SITE+(k2p(isHome()?"":h)||"/").replace(/#.*$/,"");
+ const md=document.querySelector('meta[name="description"]');if(md){if(!md.dataset.d)md.dataset.d=md.content;md.content=r?`${r.ar} (${r.en}): المكونات والطريقة خطوة بخطوة، وصفة ليبية بيتية.`:md.dataset.d}
  document.querySelectorAll(".bnav a").forEach(a=>a.classList.toggle("on",a.dataset.n===nav))}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href^='#']");if(a&&a.getAttribute("href")===(location.hash||"#")&&!a.dataset.go){e.preventDefault();route()}});
 q.addEventListener("input",search);addEventListener("hashchange",route);
 $("stats").innerHTML=`<a href="#sections"><b>${VIS.length}</b>وصفة</a>`+CATS.map(c=>`<a href="#cat-${c.k}"><b>${VIS.filter(r=>r.cat===c.n).length}</b>${c.n}</a>`).join("");
 document.querySelector(".hero").style.backgroundImage=`url('${COVER}')`;
-home();route();initFridge();
+/* clean addresses + ads */
+const SITE="https://libyanhomecozen.vercel.app",PG=["sections","measures","about","privacy","contact"];
+const slug=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function k2p(k){let m;if(!k||k==="#"||k==="#top")return "/";if(k==="#fridge")return "/#fridge";
+ m=k.match(/^#recipe-(\d+)$/);if(m)return R[+m[1]]?`/recipe/${m[1]}-${slug(R[+m[1]].en)}`:null;
+ m=k.match(/^#cat-([a-z-]+)$/);if(m)return "/cat/"+m[1];
+ m=k.match(/^#sub-([a-z]+)$/);if(m)return "/sub/"+m[1];
+ return PG.includes(k.slice(1))?"/"+k.slice(1):null}
+function p2k(p,hs){p=p.replace(/\/+$/,"")||"/";let m;if(p==="/")return hs||"";
+ m=p.match(/^\/recipe\/(\d+)(?:-[a-z0-9-]*)?$/);if(m)return "#recipe-"+m[1];
+ m=p.match(/^\/cat\/([a-z-]+)$/);if(m)return "#cat-"+m[1];
+ m=p.match(/^\/sub\/([a-z]+)$/);if(m)return "#sub-"+m[1];
+ m=p.match(/^\/([a-z]+)$/);if(m&&PG.includes(m[1]))return "#"+m[1];return null}
+function KEY(){const k=p2k(location.pathname,location.hash);return k===null?"":k}
+(function(){const h=location.hash,p=k2p(h);if((location.pathname==="/"||location.pathname==="/index.html")&&h&&p&&p!=="/"&&p!=="/#fridge")history.replaceState(null,"",p)})();
+function fixLinks(n){if(!n||n.nodeType!==1)return;const l=n.matches&&n.matches('a[href^="#"]')?[n]:[];n.querySelectorAll&&l.push(...n.querySelectorAll('a[href^="#"]'));
+ l.forEach(a=>{const h=a.getAttribute("href");if(h==="#vid"||a.dataset.go)return;const p=k2p(h);if(p)a.setAttribute("href",p)})}
+const ADS={b:["f0e4fc853fe4dc852b5dc01a9a4888ec",300,250],s:["4c68134f48c6a7f5a4f8c625363957e2",320,50]};
+const AD=t=>`<div class="adslot" data-ad="${t}"></div>`;
+function fillAds(n){if(!n||n.nodeType!==1)return;const l=n.matches&&n.matches(".adslot")?[n]:[];n.querySelectorAll&&l.push(...n.querySelectorAll(".adslot"));
+ l.forEach(d=>{if(d.dataset.on)return;const a=ADS[d.dataset.ad];if(!a)return;d.dataset.on=1;
+  const f=document.createElement("iframe");f.width=a[1];f.height=a[2];f.loading="lazy";f.title="إعلان";f.setAttribute("scrolling","no");
+  f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
+  f.srcdoc=`<!DOCTYPE html><html><head><base target="_blank"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions={'key':'${a[0]}','format':'iframe','height':${a[2]},'width':${a[1]},'params':{}};<\/script><script src="https://bauval.org/22/${a[0]}"><\/script></body></html>`;
+  d.innerHTML="<small>إعلان</small>";d.appendChild(f)})}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{fixLinks(n);fillAds(n)}))).observe(document.body,{childList:true,subtree:true});
+fixLinks(document.body);
+const isRt=u=>u.origin===location.origin&&p2k(u.pathname,u.hash)!==null&&!/\.[a-z0-9]+$/i.test(u.pathname);
+function go(url){if(url!==location.pathname+location.hash)history.pushState(null,"",url);dispatchEvent(new HashChangeEvent("hashchange"))}
+document.addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.dataset.go||a.hasAttribute("download"))return;
+ const h=a.getAttribute("href");if(!h||h.charAt(0)==="#"&&!k2p(h))return;
+ const u=new URL(a.href,location.href);if(!isRt(u))return;e.preventDefault();go(u.pathname+u.hash)});
+addEventListener("popstate",()=>dispatchEvent(new HashChangeEvent("hashchange")));
+home();route();initFridge();fillAds(document.body);
 
 window.__PWA=1;(function(){var b=document.createElement('div');b.id='inst';b.setAttribute('role','dialog');document.body.appendChild(b);
 var dp=null,K='inst-x';function got(){try{return localStorage.getItem(K)}catch(e){return null}}
@@ -281,12 +318,12 @@ if(ios&&!st)setTimeout(function(){show('<span>للتثبيت على الآيفو
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0&&window.__PWA)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 (function(){
-function nm(){var h=location.hash,m=h.match(/^#recipe-(\d+)$/);if(m&&R[+m[1]])return R[+m[1]].ar;var c=h.match(/^#cat-(\w+)$/);if(c){var k=CATS.find(function(x){return x.k===c[1]});if(k)return 'قسم: '+(k.n||c[1])}return h?h.slice(1):'الصفحة الرئيسية'}
+function nm(){var h=KEY(),m=h.match(/^#recipe-(\d+)$/);if(m&&R[+m[1]])return R[+m[1]].ar;var c=h.match(/^#cat-(\w+)$/);if(c){var k=CATS.find(function(x){return x.k===c[1]});if(k)return 'قسم: '+(k.n||c[1])}return h?h.slice(1):'الصفحة الرئيسية'}
 function send(o,n){n=n||0;if(window.goatcounter&&goatcounter.count){try{goatcounter.count(o)}catch(e){}}else if(n<20)setTimeout(function(){send(o,n+1)},500)}
-function pv(){send({path:'/'+location.hash.replace(/^#/,''),title:nm()})}
+function pv(){send({path:'/'+KEY().replace(/^#/,''),title:nm()})}
 window.gcEv=function(p,t){send({path:p,title:t,event:true})};
 addEventListener('hashchange',pv);pv();
-document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO'||v.__gc)return;v.__gc=1;var m=location.hash.match(/^#recipe-(\d+)$/);gcEv('video-'+(m?m[1]:'x'),'تشغيل فيديو: '+(m&&R[+m[1]]?R[+m[1]].ar:''))},true);
+document.addEventListener('play',function(e){var v=e.target;if(v.tagName!=='VIDEO'||v.__gc)return;v.__gc=1;var m=KEY().match(/^#recipe-(\d+)$/);gcEv('video-'+(m?m[1]:'x'),'تشغيل فيديو: '+(m&&R[+m[1]]?R[+m[1]].ar:''))},true);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#inst .go');if(b)gcEv('install-click','ضغط زر التثبيت')},true);
 addEventListener('appinstalled',function(){gcEv('installed','تم تثبيت الموقع')});
 })();

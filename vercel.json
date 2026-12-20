@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/recipe/:slug", "destination": "/index.html" },
+    { "source": "/cat/:name", "destination": "/index.html" },
+    { "source": "/sub/:name", "destination": "/index.html" },
+    { "source": "/:page(sections|measures|about|privacy|contact)", "destination": "/index.html" }
+  ]
+}

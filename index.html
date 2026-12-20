@@ -284,13 +284,12 @@ function KEY(){const k=p2k(location.pathname,location.hash);return k===null?"":k
 (function(){const h=location.hash,p=k2p(h);if((location.pathname==="/"||location.pathname==="/index.html")&&h&&p&&p!=="/"&&p!=="/#fridge")history.replaceState(null,"",p)})();
 function fixLinks(n){if(!n||n.nodeType!==1)return;const l=n.matches&&n.matches('a[href^="#"]')?[n]:[];n.querySelectorAll&&l.push(...n.querySelectorAll('a[href^="#"]'));
  l.forEach(a=>{const h=a.getAttribute("href");if(h==="#vid"||a.dataset.go)return;const p=k2p(h);if(p)a.setAttribute("href",p)})}
-const ADS={b:["f0e4fc853fe4dc852b5dc01a9a4888ec",300,250],s:["4c68134f48c6a7f5a4f8c625363957e2",320,50]};
+const ADS={b:["/ad-300.html",300,250],s:["/ad-320.html",320,50]};
 const AD=t=>`<div class="adslot" data-ad="${t}"></div>`;
 function fillAds(n){if(!n||n.nodeType!==1)return;const l=n.matches&&n.matches(".adslot")?[n]:[];n.querySelectorAll&&l.push(...n.querySelectorAll(".adslot"));
  l.forEach(d=>{if(d.dataset.on)return;const a=ADS[d.dataset.ad];if(!a)return;d.dataset.on=1;
   const f=document.createElement("iframe");f.width=a[1];f.height=a[2];f.loading="lazy";f.title="إعلان";f.setAttribute("scrolling","no");
-  f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
-  f.srcdoc=`<!DOCTYPE html><html><head><base target="_blank"><meta name="color-scheme" content="dark"><style>:root{color-scheme:dark}html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions={'key':'${a[0]}','format':'iframe','height':${a[2]},'width':${a[1]},'params':{}};<\/script><script src="https://bauval.org/22/${a[0]}"><\/script></body></html>`;
+  f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");f.src=a[0];
   d.innerHTML="<small>إعلان</small>";d.appendChild(f)})}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{fixLinks(n);fillAds(n)}))).observe(document.body,{childList:true,subtree:true});
 fixLinks(document.body);

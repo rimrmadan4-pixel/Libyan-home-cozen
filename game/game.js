@@ -3,6 +3,27 @@
 'use strict';
 var W=720,H=1280,A=window.ART;
 var GH=Math.round(Math.max(1280,Math.min(1600,720*(window.innerHeight||1280)/(window.innerWidth||720)))),OFF=(GH-1280)/2;
+var IN_APP=/AzaemApp/.test(navigator.userAgent),AD_URL='https://libyanhomecozen.vercel.app/ad-320.html',APK_URL='azaem-libya.apk',instEv=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;});
+if('serviceWorker' in navigator&&!IN_APP&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+function adBar(on){var d=document.getElementById('adbar');
+  if(on&&!d){d=document.createElement('div');d.id='adbar';d.style.cssText='position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:320px;height:50px;z-index:20;background:transparent';
+    var f=document.createElement('iframe');f.src=AD_URL;f.width=320;f.height=50;f.setAttribute('scrolling','no');f.style.cssText='border:0;display:block;width:320px;height:50px';d.appendChild(f);document.body.appendChild(d);}
+  if(d)d.style.display=on?'block':'none';}
+var adN=0;function adOn(sc){adN++;adBar(true);sc.events.once('shutdown',function(){adN=Math.max(0,adN-1);adBar(adN>0);});}
+function installPanel(sc){var c=sc.add.container(0,0).setDepth(2000);
+  var bg=sc.add.rectangle(W/2,640,W,1280+2*OFF,0x000000,.55).setInteractive();c.add(bg);
+  var g=sc.add.graphics();g.fillStyle(0xfff8ea,1).fillRoundedRect(50,330,620,600,36);c.add(g);
+  c.add(T(sc,W/2,400,'ثبّتي اللعبة على جوالك',36,COL.ink));
+  c.add(T(sc,W/2,450,'تلعبي بيها من الشاشة الرئيسية زي أي تطبيق',22,'#4d6064','600'));
+  var msg=T(sc,W/2,860,'',22,'#4d6064','600',{align:'center',wordWrap:{width:540,useAdvancedWrap:true}});c.add(msg);
+  c.add(btn(sc,W/2,560,520,100,'تثبيت سريع من المتصفح',COL.acc,'#fff',function(){
+    if(instEv){instEv.prompt();instEv.userChoice.then(function(){instEv=null;});}
+    else msg.setText('افتحي قائمة المتصفح ⋮ واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»');},30));
+  c.add(btn(sc,W/2,690,520,100,'تنزيل ملف APK لأندرويد',COL.teal,'#fff',function(){
+    msg.setText('لما يكمّل التنزيل افتحي الملف، ولو طلبها الجوال وافقي على «التثبيت من هذا المصدر»');location.href=APK_URL;},30));
+  c.add(btn(sc,W/2,800,220,70,'سكّري','#8a7a5a','#fff',function(){c.destroy(true);},26));
+  c.setAlpha(0);sc.tweens.add({targets:c,alpha:1,duration:200});}
 function fit(sc,bg){sc.cameras.main.setScroll(0,-OFF);if(bg)sc.cameras.main.setBackgroundColor(bg);}
 var FONT='Cairo, Tajawal, sans-serif';
 var COL={ink:'#14262a',teal:'#0d5c63',sun:'#ffcf4a',acc:'#e8434f',cream:'#fff8ea',green:'#3fae62'};
@@ -219,13 +240,16 @@ var Menu=new Phaser.Class({Extends:Phaser.Scene,initialize:function(){Phaser.Sce
     var today=new Date().toISOString().slice(0,10),best=(S.daily&&S.daily.d===today)?S.daily.best:0;
     var d=btn(this,W/2,920,520,92,'عزومة اليوم · 90 ثانية'+(best?' · '+best:''),COL.teal,'#fff',function(){music(false);fadeTo(sc,'Feast',{daily:1});},30);
     var f=btn(this,W/2,1036,520,92,'لعبة التلاجة','#3f6fb0','#fff',function(){music(false);fadeTo(sc,'Fridge');},32);
-    var sb=btn(this,190,1180,260,96,'المتجر',COL.teal,'#fff',function(){music(false);fadeTo(sc,'Shop',{back:'Menu'});},34);
-    sb.label.setX(-26);sb.add(this.add.image(78,-6,'shop').setDisplaySize(74,74));
+    var rowY=Math.min(1180,1280+OFF-150),three=!IN_APP;
+    var sb=btn(this,three?135:190,rowY,three?220:260,96,'المتجر',COL.teal,'#fff',function(){music(false);fadeTo(sc,'Shop',{back:'Menu'});},three?30:34);
+    sb.label.setX(three?-24:-26);sb.add(this.add.image(three?66:78,-6,'shop').setDisplaySize(three?60:74,three?60:74));
+    if(three)btn(this,W/2,rowY,200,96,'ثبّتيها','#3f6fb0','#fff',function(){installPanel(sc);},30);
+    adOn(this);
     this.tweens.add({targets:b1,scale:1.04,yoyo:true,repeat:-1,duration:800,delay:900});
     slideIn(this,[q,b1,d,f,sb],-W,150,90);
     helpBtn(this,360,70-OFF,function(){return function(){};});
     var lg=btn(this,470,70-OFF,124,56,window.EN_ON?'عربي':'English','#ffffff','#0d5c63',function(){location.href=window.EN_ON?'../index.html':'en/index.html';},24);lg.setDepth(5);
-    var s=btn(this,530,1180,240,84,S.snd?'الصوت: شغال':'الصوت: طافي','#8a7a5a','#fff',function(){S.snd=S.snd?0:1;save();music(!!S.snd);s.label.setText(S.snd?'الصوت: شغال':'الصوت: طافي');},28);
+    var s=btn(this,three?585:530,rowY,three?220:240,84,S.snd?'الصوت: شغال':'الصوت: طافي','#8a7a5a','#fff',function(){S.snd=S.snd?0:1;save();music(!!S.snd);s.label.setText(S.snd?'الصوت: شغال':'الصوت: طافي');},28);
     this.cameras.main.fadeIn(250);
   }});
 
@@ -731,13 +755,13 @@ var Feast=new Phaser.Class({Extends:Phaser.Scene,initialize:function(){Phaser.Sc
     if(this.daily&&!this.big){var before=Math.ceil(this.timeLeft);this.timeLeft-=s;if(Math.ceil(this.timeLeft)!==before)this.updLeft();
       if(this.timeLeft<=10&&Math.ceil(this.timeLeft)!==before&&this.timeLeft>0){this.left.setColor('#ffcf4a');this.tweens.add({targets:this.left,scale:1.15,yoyo:true,duration:120});}
       if(this.timeLeft<=0){this.over=true;sloopsOff();this.dailyEnd();return;}}
-    var potOn=false,panOn=false;this.stations.forEach(function(x){if(x.state==='cook'&&x.kind==='pot')potOn=true;if(x.kind==='pan'&&(x.state==='cook'||x.state==='ready'))panOn=true;});
+    var potOn=false,panOn=false;if(!this.big)this.stations.forEach(function(x){if(x.state==='cook'&&x.kind==='pot')potOn=true;if(x.kind==='pan'&&(x.state==='cook'||x.state==='ready'))panOn=true;});
     if(this.big){var bm=this.big.mode,bst=this.big.steps[this.big.i];if(bm&&bm.t==='fry')panOn=true;if(bst&&(bst.t==='stir'||bst.t==='wait'||(bst.t==='pick'&&bst.into==='pot')))potOn=true;}
     sloop('boil',potOn);sloop('sizzle',panOn);
-    if(this.big)this.bigTick(s,time);
+    if(this.big){this.bigTick(s,time);this.seats.forEach(function(g){if(g&&!g.leaving)sc.drawBar(g);});return;}
     var hold=this.tut&&this.served===0;if(this.tut)this.tutTick();
     this.spawnT-=s;if(this.spawnT<=0&&!(hold&&this.seats.some(function(x){return x;}))){this.spawn();this.spawnT=this.daily?Phaser.Math.FloatBetween(2.2,3.6):Phaser.Math.FloatBetween(3.5,6);}
-    var slow=this.big?.3:1;
+    var slow=1;
     this.seats.forEach(function(g){if(!g||g.leaving||g.cooking||g.inflight>0)return;if(!hold)g.p-=s*slow/g.max;sc.drawBar(g);if(g.p<=0)sc.guestAngry(g);});
     this.stations.forEach(function(st){var rr=st.rr;
       if(st.state==='ready'&&st.kind==='pan'){st.burn+=s;var bp=Math.min(1,st.burn/6);st.ring.clear().lineStyle(12,0x3fae62,1).strokeCircle(0,st.ry,rr).lineStyle(12,0xe8434f,1).beginPath();st.ring.arc(0,st.ry,rr,-Math.PI/2,-Math.PI/2+bp*Math.PI*2);st.ring.strokePath();
@@ -812,7 +836,7 @@ var Fridge=new Phaser.Class({Extends:Phaser.Scene,initialize:function(){Phaser.S
 });
 
 var Result=new Phaser.Class({Extends:Phaser.Scene,initialize:function(){Phaser.Scene.call(this,{key:'Result'});},
-  create:function(d){var sc=this,st=STAGES[d.i];fit(this,'#0d5c63');
+  create:function(d){var sc=this,st=STAGES[d.i];fit(this,'#0d5c63');adOn(this);
     this.add.rectangle(W/2,H/2,W,H+2*OFF,0x0d5c63);
     var ok=d.stars>0;
     var rays=this.add.graphics();rays.fillStyle(0xffcf4a,.13);for(var i=0;i<14;i++){var a=i*Math.PI/7;rays.fillTriangle(0,0,Math.cos(a-.1)*800,Math.sin(a-.1)*800,Math.cos(a+.1)*800,Math.sin(a+.1)*800);}
@@ -845,14 +869,14 @@ var Shop=new Phaser.Class({Extends:Phaser.Scene,initialize:function(){Phaser.Sce
   },
   draw:function(){var sc=this;this.rows.forEach(function(r){r.destroy(true);});this.rows=[];this.hud.t.setText(String(S.coins));
     UPG.forEach(function(u,i){var y=220+i*212,c=sc.add.container(W/2,y);sc.rows.push(c);if(!sc.drawn){c.x=W/2+W;sc.tweens.add({targets:c,x:W/2,duration:420,delay:i*90,ease:'Back.easeOut'});}
-      var lv=S.up[u.k],max=u.cost.length,locked=u.need&&!unlocked(u.need-1);
+      var lv=S.up[u.k],max=u.cost.length,locked=u.need&&!((S.stars[STAGES[u.need-1].id]||0)>0);
       var g=sc.add.graphics();g.fillStyle(0x000000,.1).fillRoundedRect(-320,-92,640,200,26);g.fillStyle(0xffffff,1).fillRoundedRect(-320,-100,640,200,26);g.fillStyle(0xf1e3c8,1).fillRoundedRect(186,-80,120,120,22);c.add(g);
       var ic={pot:['pot',.46],counter:['counterIcon',.62],incense:['incense',.82],water:['mw'+Math.min(3,1+S.up.water),.46],tea:['mt'+Math.min(3,1+S.up.tea),.46]}[u.k];c.add(sc.add.image(246,-22,ic[0]).setScale(ic[1]));
       c.add(T(sc,170,-56,u.n,32,COL.ink,'800',{align:'right'}).setOrigin(1,.5));
       c.add(T(sc,170,-12,u.d,20,'#4d6064','600',{align:'right',wordWrap:{width:250,useAdvancedWrap:true}}).setOrigin(1,.5));
       for(var k=0;k<max;k++){var bx=170-k*62;var bg=sc.add.graphics();bg.fillStyle(k<lv?0x3fae62:0xe2ddd2,1).fillRoundedRect(bx-54,40,54,16,8);c.add(bg);}
       if(lv>=max)c.add(T(sc,-200,0,'كامل',30,COL.green));
-      else if(locked)c.add(T(sc,-200,0,'تتفتح في العزومة '+u.need,24,'#8a7a5a','600'));
+      else if(locked)c.add(T(sc,-200,0,'تتفتح بعد '+STAGES[u.need-1].n,24,'#8a7a5a','600',{align:'center',wordWrap:{width:200,useAdvancedWrap:true}}));
       else{var cost=u.cost[lv],can=S.coins>=cost;
         var b=btn(sc,-200,0,200,84,'',can?COL.sun:'#ddd','#3a2a00',function(){if(S.coins<cost){SFX.bad();return;}S.coins-=cost;S.up[u.k]++;save();SFX.coin();burst(sc,W/2-200,y,null,18);sc.draw();},30);
         b.add(sc.add.image(-56,-2,'coin').setDisplaySize(40,40));b.label.setText(String(cost)).setX(16);c.add(b);}
